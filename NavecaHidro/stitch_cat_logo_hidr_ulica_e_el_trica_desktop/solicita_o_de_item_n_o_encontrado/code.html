@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitação de Item Não Encontrado — Naveca Elétrica e Hidráulica</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F2D8',
+        'on-success-container': '#0B461D',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE6C7',
+        'on-warning-container': '#5A3200',
+        'info': '#005A8D',
+        'on-info': '#FFFFFF',
+        'info-container': '#D6EEFF',
+        'on-info-container': '#00395C',
+        'light-primary': '#0A3615',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#144A22',
+        'light-on-primary-container': '#9CE0A4',
+        'light-secondary': '#B84400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B1A',
+        'light-on-secondary-container': '#4A1800',
+        'light-tertiary': '#52172E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6E2D44',
+        'light-on-tertiary-container': '#ED97B1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6F5',
+        'light-on-background': '#131714',
+        'light-surface': '#F4F6F5',
+        'light-surface-dim': '#D8DFDA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#ECF0ED',
+        'light-surface-container': '#E4EAE6',
+        'light-surface-container-high': '#DCE3DE',
+        'light-surface-container-highest': '#D4DCD7',
+        'light-on-surface': '#131714',
+        'light-surface-variant': '#DCE5DE',
+        'light-on-surface-variant': '#3D4740',
+        'light-outline': '#6B756E',
+        'light-outline-variant': '#D5DDD8',
+        'light-inverse-surface': '#232925',
+        'light-inverse-on-surface': '#EFF3F0',
+        'light-inverse-primary': '#9DD497',
+        'dark-primary': '#9DD497',
+        'dark-on-primary': '#03390C',
+        'dark-primary-container': '#1B4D1E',
+        'dark-on-primary-container': '#87BE82',
+        'dark-secondary': '#FFB595',
+        'dark-on-secondary': '#571E00',
+        'dark-secondary-container': '#F2640F',
+        'dark-on-secondary-container': '#3B1200',
+        'dark-tertiary': '#FFB1C7',
+        'dark-on-tertiary': '#571A31',
+        'dark-tertiary-container': '#6E2D44',
+        'dark-on-tertiary-container': '#ED97B1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111410',
+        'dark-on-background': '#E1E3DC',
+        'dark-surface': '#111410',
+        'dark-surface-dim': '#111410',
+        'dark-surface-bright': '#373A35',
+        'dark-surface-container-lowest': '#0C0F0B',
+        'dark-surface-container-low': '#191C18',
+        'dark-surface-container': '#1D201C',
+        'dark-surface-container-high': '#282B26',
+        'dark-surface-container-highest': '#333631',
+        'dark-on-surface': '#E1E3DC',
+        'dark-surface-variant': '#41493F',
+        'dark-on-surface-variant': '#C1C9BC',
+        'dark-outline': '#8B9387',
+        'dark-outline-variant': '#41493F',
+        'dark-inverse-surface': '#E1E3DC',
+        'dark-inverse-on-surface': '#2E312D',
+        'dark-inverse-primary': '#376937',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Cabeçalho Superior (Paridade de Shell com o Catálogo) -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+
+        <!-- Marca Naveca -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTjL7WeuIQOl1y3RSKArhdS7BMQtHM_bXUIbwEIaof-JKU8mF4CbRHjWPeLpTMUa_H_NTBOVcgBP5Xpr2ZTAJ9hqgpWNHp48ui09OMvDgX6dAPL_CNteaRhplh7O3nqV8WDhImFS4mcZm5K6V0zReQwFn2cKdVP1ZIbrqWx6OQq7jkNTG-oR0cpwUt0U1gZvqFACvnv7duag05EevcrVgBmmZsl9w4lfAdoIRdyOoKGe4RMcR9_vyPXEk" alt="Logo Naveca Elétrica e Hidráulica" class="w-11 h-11 object-contain rounded bg-light-surface-container-low p-1 shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary leading-tight">Naveca</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Elétrica e Hidráulica</span>
+          </div>
+        </div>
+
+        <!-- Busca Multi-critério (RF05) -->
+        <div class="flex-1 min-w-[280px] max-w-xl">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="block">
+            <span class="sr-only">Buscar peças por nome, SKU, código do fabricante ou especificação</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+              <input type="search" placeholder="Buscar por peça, SKU, fabricante, 1/2&#34;, 20A, R2..." class="w-full pl-9 pr-3 py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+        </div>
+
+        <!-- Ações Comerciais -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <label class="flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">badge</span>
+            <select aria-label="Perfil de exibição de preços" class="border-0 bg-transparent p-0 pr-6 font-label text-label-md text-light-on-surface focus:ring-0">
+              <option value="public">Preço Público</option>
+              <option value="cnpj">Revenda CNPJ</option>
+            </select>
+          </label>
+
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+            <span data-design-text-token="label-lg">Não achou?</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">request_quote</span>
+            <span data-design-text-token="label-lg">Orçamento</span>
+            <span class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-surface-container-lowest text-light-secondary font-mono text-mono-sm tabular-nums">3</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Caminho da página" class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+        <a href="#catalogo" class="font-label text-label-md text-light-primary hover:underline">Catálogo</a>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Não achou o que procura? (RF20)</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Coluna Principal: Formulário de Solicitação (RF20) -->
+        <section aria-label="Formulário de solicitação de peça" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline-variant">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Não achou a peça que procura?
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+              Informe a descrição, medida, código ou envie uma foto da peça. Nossa equipe técnica localiza no estoque físico ou realiza cotação direta com o fornecedor.
+            </p>
+          </header>
+
+          <form id="not-found-form" class="flex flex-col gap-gutter-md">
+            <!-- Departamento -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Departamento</span>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <button type="button" class="dept-opt px-gutter-sm py-gutter-sm rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md">Hidráulica</button>
+                <button type="button" class="dept-opt px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container">Elétrica</button>
+                <button type="button" class="dept-opt px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container">Não sei</button>
+              </div>
+            </div>
+
+            <!-- Descrição -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Descrição da peça ou aplicação</span>
+              <input id="req-desc" type="text" required placeholder="Ex.: Mangueira hidráulica R2 1/2&#34; com terminal JIC fêmea" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <!-- Medidas, Código e Quantidade -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Medida / Especificação</span>
+                <input type="text" placeholder="Ex.: 1/2&#34;, 220V, 65A" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Código / Fabricante</span>
+                <input type="text" placeholder="Ex.: PRK-R2AT08" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Quantidade e Unidade</span>
+                <div class="flex items-center border border-light-outline-variant rounded bg-light-surface-container-lowest overflow-hidden">
+                  <input type="number" min="1" value="10" class="w-full border-0 bg-transparent px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-0">
+                  <select aria-label="Unidade" class="border-0 border-l border-light-outline-variant bg-light-surface-container-low py-gutter-sm pr-7 font-label text-label-sm text-light-on-surface focus:ring-0">
+                    <option>MT</option>
+                    <option>UN</option>
+                    <option>RL</option>
+                    <option>CX</option>
+                  </select>
+                </div>
+              </label>
+            </div>
+
+            <!-- Upload de Foto / Plaqueta -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Foto da peça ou etiqueta técnica (opcional)</span>
+              <label class="p-gutter-md rounded-lg border border-dashed border-light-outline bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs cursor-pointer hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">add_a_photo</span>
+                <span id="upload-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Clique para anexar foto (JPG, PNG ou PDF)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ajuda a identificar roscas, terminais ou modelos antigos</span>
+                <input id="photo-input" type="file" accept="image/*,.pdf" class="sr-only">
+              </label>
+            </div>
+
+            <!-- Dados de Contato para Retorno -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Seu nome ou empresa</span>
+                <input type="text" required placeholder="Ex.: João / Construtora" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">WhatsApp para retorno</span>
+                <input type="tel" required placeholder="(11) 99999-9999" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">E-mail (opcional)</span>
+                <input type="email" placeholder="compras@empresa.com" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Retorno médio em até 2 horas úteis.</span>
+              <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-lg rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg">Enviar solicitação de cotação</span>
+              </button>
+            </div>
+
+            <div id="form-success" role="status" class="hidden p-gutter-md rounded-lg bg-success-container text-on-success-container flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Solicitação #SOL-2026-114 registrada! Nossa equipe enviará a cotação no seu WhatsApp.</span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Coluna Lateral: Como Funciona e Itens Cotados Sob Encomenda -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+
+          <section aria-label="Etapas do atendimento" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Como funciona a localização</h2>
+            <ol class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums">1</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Você envia os dados ou foto</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mesmo sem o código exato, uma foto da peça ou plaqueta já basta.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums">2</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Conferência técnica e fornecedor</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Buscamos equivalentes em estoque ou cotamos sob encomenda.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0 tabular-nums">3</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Orçamento pronto no WhatsApp</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Você recebe preço público ou CNPJ, prazo e link para aprovar.</span>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section aria-label="Exemplos de itens localizados recentemente" class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-light-on-surface">Localizados recentemente sob encomenda</h2>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Mangueira R2 1/2&#34; com terminal JIC</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Cotado em 1h</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Contator Tripolar 65A Bobina 220V</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Em estoque físico</span>
+              </div>
+            </div>
+          </section>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const deptBtns = Array.from(document.querySelectorAll('.dept-opt'));
+      const photoInput = document.getElementById('photo-input');
+      const uploadLabel = document.getElementById('upload-label');
+      const form = document.getElementById('not-found-form');
+      const formSuccess = document.getElementById('form-success');
+
+      deptBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          deptBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'dept-opt px-gutter-sm py-gutter-sm rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md'
+              : 'dept-opt px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container';
+          });
+        });
+      });
+
+      photoInput.addEventListener('change', () => {
+        if (photoInput.files && photoInput.files.length > 0) {
+          uploadLabel.textContent = 'Arquivo selecionado: ' + photoInput.files[0].name;
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formSuccess.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

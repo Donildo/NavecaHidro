@@ -1,0 +1,1034 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo de Produtos — Naveca Elétrica e Hidráulica</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F2D8',
+        'on-success-container': '#0B461D',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE6C7',
+        'on-warning-container': '#5A3200',
+        'info': '#005A8D',
+        'on-info': '#FFFFFF',
+        'info-container': '#D6EEFF',
+        'on-info-container': '#00395C',
+        'light-primary': '#0A3615',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#144A22',
+        'light-on-primary-container': '#9CE0A4',
+        'light-secondary': '#B84400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B1A',
+        'light-on-secondary-container': '#4A1800',
+        'light-tertiary': '#52172E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6E2D44',
+        'light-on-tertiary-container': '#ED97B1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6F5',
+        'light-on-background': '#131714',
+        'light-surface': '#F4F6F5',
+        'light-surface-dim': '#D8DFDA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#ECF0ED',
+        'light-surface-container': '#E4EAE6',
+        'light-surface-container-high': '#DCE3DE',
+        'light-surface-container-highest': '#D4DCD7',
+        'light-on-surface': '#131714',
+        'light-surface-variant': '#DCE5DE',
+        'light-on-surface-variant': '#3D4740',
+        'light-outline': '#6B756E',
+        'light-outline-variant': '#D5DDD8',
+        'light-inverse-surface': '#232925',
+        'light-inverse-on-surface': '#EFF3F0',
+        'light-inverse-primary': '#9DD497',
+        'dark-primary': '#9DD497',
+        'dark-on-primary': '#03390C',
+        'dark-primary-container': '#1B4D1E',
+        'dark-on-primary-container': '#87BE82',
+        'dark-secondary': '#FFB595',
+        'dark-on-secondary': '#571E00',
+        'dark-secondary-container': '#F2640F',
+        'dark-on-secondary-container': '#3B1200',
+        'dark-tertiary': '#FFB1C7',
+        'dark-on-tertiary': '#571A31',
+        'dark-tertiary-container': '#6E2D44',
+        'dark-on-tertiary-container': '#ED97B1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111410',
+        'dark-on-background': '#E1E3DC',
+        'dark-surface': '#111410',
+        'dark-surface-dim': '#111410',
+        'dark-surface-bright': '#373A35',
+        'dark-surface-container-lowest': '#0C0F0B',
+        'dark-surface-container-low': '#191C18',
+        'dark-surface-container': '#1D201C',
+        'dark-surface-container-high': '#282B26',
+        'dark-surface-container-highest': '#333631',
+        'dark-on-surface': '#E1E3DC',
+        'dark-surface-variant': '#41493F',
+        'dark-on-surface-variant': '#C1C9BC',
+        'dark-outline': '#8B9387',
+        'dark-outline-variant': '#41493F',
+        'dark-inverse-surface': '#E1E3DC',
+        'dark-inverse-on-surface': '#2E312D',
+        'dark-inverse-primary': '#376937',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra lateral de navegação administrativa -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-gutter-md gap-gutter-lg lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Marca Naveca -->
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTjL7WeuIQOl1y3RSKArhdS7BMQtHM_bXUIbwEIaof-JKU8mF4CbRHjWPeLpTMUa_H_NTBOVcgBP5Xpr2ZTAJ9hqgpWNHp48ui09OMvDgX6dAPL_CNteaRhplh7O3nqV8WDhImFS4mcZm5K6V0zReQwFn2cKdVP1ZIbrqWx6OQq7jkNTG-oR0cpwUt0U1gZvqFACvnv7duag05EevcrVgBmmZsl9w4lfAdoIRdyOoKGe4RMcR9_vyPXEk" alt="Logo Naveca Elétrica e Hidráulica" class="w-11 h-11 object-contain rounded bg-light-surface-container-low p-1 shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary leading-tight">Naveca</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Gestão de Catálogo</span>
+          </div>
+        </div>
+
+        <!-- Navegação Principal -->
+        <nav aria-label="Menu administrativo" class="flex flex-col gap-gutter-xs">
+          <a href="#produtos" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-primary-container text-light-on-primary font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg">Peças e Produtos</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-on-primary">1.482</span>
+          </a>
+
+          <a href="#categorias" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+              <span data-design-text-token="label-lg">Categorias e Atributos</span>
+            </span>
+          </a>
+
+          <a href="#kits" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home_repair_service</span>
+              <span data-design-text-token="label-lg">Kits e Conjuntos</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">38</span>
+          </a>
+
+          <a href="#pendencias" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg">Pendências (RF23)</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">24</span>
+            </span>
+          </a>
+
+          <a href="#demanda" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">query_stats</span>
+              <span data-design-text-token="label-lg">Relatórios de Busca</span>
+            </span>
+          </a>
+
+          <a href="#erp" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sync_alt</span>
+              <span data-design-text-token="label-lg">Importação e ERP</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Perfil do Operador / Controle de Acesso (RF11) -->
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-sm shrink-0">
+            RM
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Rafael Mendes</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Administrador de Catálogo</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">verified_user</span>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Cabeçalho Superior -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Catálogo Técnico de Peças
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Gerencie atributos dinâmicos, múltiplos códigos, vigência e qualidade de cadastro para Hidráulica e Elétrica.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-open-import" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Importar CSV/XLSX</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Exportar ERP</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="btn-new-product" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Cadastrar peça</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Conteúdo Principal -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- KPIs Operacionais e Qualidade de Dados (RF23, RF24, RF25) -->
+        <section aria-label="Resumo operacional do catálogo" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Card 1: Peças Ativas -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Peças ativas</h2>
+              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">1.396</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">748 Hidr. · 648 Elét.</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Alertas de Cadastro Incompleto (RF23) -->
+          <!-- COMPONENT: card-outlined -->
+          <article id="card-filter-incomplete" role="button" tabindex="0" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-warning rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer hover:bg-warning-container/20 transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container">Pendências (RF23)</h2>
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">warning</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-warning-container tabular-nums">24</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning underline">Filtrar alertas</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Fora de Linha / Substitutos (RF25) -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Fora de linha</h2>
+              <span class="material-symbols-outlined text-[20px] text-light-error" aria-hidden="true">published_with_changes</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">86</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">62 com substituto</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Buscas sem Resultado (RF24) -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Buscas sem resultado</h2>
+              <span class="material-symbols-outlined text-[20px] text-info" aria-hidden="true">search_off</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">12</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">&#34;mangueira R2 1/2&#34;</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Barra de Busca Multi-critério e Filtros Facetados (RF05, RF06, RF23, RF25) -->
+        <section aria-label="Filtros do catálogo" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-end">
+            <!-- Busca multi-critério -->
+            <div class="lg:col-span-5">
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Busca multi-critério</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+                  <input id="search-input" type="search" placeholder="Nome, SKU, EAN, fabricante ou especificação..." class="w-full pl-9 pr-3 py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </label>
+            </div>
+
+            <!-- Filtro Departamento -->
+            <div class="lg:col-span-2">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Departamento</span>
+                <select id="filter-dept" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="all">Todos</option>
+                  <option value="Hidráulica">Hidráulica</option>
+                  <option value="Elétrica">Elétrica</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Filtro Vigência (RF25) -->
+            <div class="lg:col-span-2">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Vigência</span>
+                <select id="filter-status" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="all">Todos</option>
+                  <option value="Ativo">Ativo</option>
+                  <option value="Lançamento">Lançamento</option>
+                  <option value="Inativo">Inativo</option>
+                  <option value="Fora de linha">Fora de linha</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Filtro Qualidade (RF23) -->
+            <div class="lg:col-span-3 flex items-center justify-between gap-gutter-sm">
+              <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low cursor-pointer flex-1">
+                <input id="filter-incomplete-only" type="checkbox" class="rounded border-light-outline text-light-secondary focus:ring-light-secondary">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface whitespace-nowrap">Só pendências</span>
+              </label>
+              <button id="btn-reset-filters" type="button" class="px-gutter-sm py-gutter-sm rounded text-light-primary font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Limpar</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabela Principal de Peças (RF01, RF02, RF03, RF08, RF09, RF23, RF25) -->
+        <!-- COMPONENT: table-selectable -->
+        <section aria-label="Lista de peças cadastradas" data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <!-- Barra de status da tabela -->
+          <div class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span id="table-count-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">
+              Exibindo 6 de 1.482 peças
+            </span>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ordenar por:</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Pendências prioritárias</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="w-10 px-gutter-md py-gutter-sm">
+                    <input type="checkbox" aria-label="Selecionar todas as peças visíveis" class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Peça e códigos</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Atributos (RF01)</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Estoque (RF08)</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Preços (RF09)</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Vigência</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Ações</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="catalog-tbody" class="divide-y divide-light-outline-variant">
+
+                <!-- Linha 1: Hidráulica - Registro Esfera (Completo / Ativo) -->
+                <tr class="product-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change" data-dept="Hidráulica" data-status="Ativo" data-incomplete="false" data-search="registro esfera soldavel 50mm hid-reg-50-pvc 7891234560011 tigre pn16 dn50">
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <input type="checkbox" aria-label="Selecionar Registro Esfera 50mm" class="mt-2 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex items-start gap-gutter-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3E82C9KRjj5gybvq6bAXVQVmwntjdnaMAnSrykFzcfuav_OWfxT2jziZMPJszhIPQsG-B8f2usFAOXtTjmobg2y_sHJiAgp5ThHfb8E2lXPoitsEUH4duN1mpKjy6nQGi5MmeMP4FNIsbusTF5gWt_HD6BffDNJyYowMGne9cHZVqZ8lRGURkG5xjS4ukw1ZsasAVfdV0VoUiDJdplaAtRamkJWio5bNBH8j4ruPqmwerFgO8BY0KKeA-5i88" alt="Registro Esfera 50mm" class="w-12 h-12 rounded border border-light-outline-variant object-cover bg-light-surface-bright shrink-0">
+                      <div class="flex flex-col gap-0.5">
+                        <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface whitespace-nowrap">Registro Esfera 50mm</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">HID-REG-50-PVC · TIG-270050</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">EAN: 7891234560011 · 2 equiv.</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Hidráulica · Registros</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">DN50 (1.1/2&#34;) · PN16 · PVC</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Soldável · Máx 45 °C · PDF OK</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top tabular-nums">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">142 UN</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">Disponível · Emb. 6 UN</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top tabular-nums">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">R$ 48,90</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">CNPJ: R$ 41,50</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex flex-col items-start gap-gutter-xs">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm">Ativo</span>
+                      </span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cadastro 100%</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top text-right">
+                    <button type="button" data-edit-sku="HID-REG-50-PVC" class="btn-edit-row inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change" aria-label="Editar Registro Esfera 50mm">
+                      <span class="material-symbols-outlined text-[18px]">edit</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Linha 2: Elétrica - Disjuntor Bipolar 20A (Completo / Ativo) -->
+                <tr class="product-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change" data-dept="Elétrica" data-status="Ativo" data-incomplete="false" data-search="disjuntor din bipolar 20a curva c ele-disj-2p20 weg mdw-c20-2 7891234560028 ip20">
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <input type="checkbox" aria-label="Selecionar Disjuntor Bipolar 20A" class="mt-2 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex items-start gap-gutter-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7VLHYqTxFU01lVKSLIvy1uP9tob80mEsnf6NfVKf0w-1VPVzVTvgKklNlY3d9eJ9obaOisiH-6sTHq31LkrDojfew5lvonEIsEUEcBMyujNWkWwZpuQa0tfjQWV9XDy5P9Iwi-I0DbuHLOnok1c_qwYOJlVThAcPsW0qTXrR5EBBwKcHEYjX_-sLrUZJXkaO3TOqAy03zQSGLMJGFDefH7pfpUqOdvp2IUjIpxCnwg71lhukL8DXQM3FlsU8" alt="Disjuntor Bipolar 20A" class="w-12 h-12 rounded border border-light-outline-variant object-cover bg-light-surface-bright shrink-0">
+                      <div class="flex flex-col gap-0.5">
+                        <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface whitespace-nowrap">Disjuntor Bipolar 20A</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">ELE-DISJ-2P20 · MDW-C20-2</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">EAN: 7891234560028 · 3 equiv.</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Elétrica · Proteção</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">230/400V · 20A · 3kA · IP20</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Curva C · 50/60 Hz · PDF OK</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top tabular-nums">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">84 UN</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">Disponível · Cx. 12 UN</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top tabular-nums">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">R$ 34,90</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">CNPJ: R$ 28,40</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex flex-col items-start gap-gutter-xs">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm">Ativo</span>
+                      </span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cadastro 100%</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top text-right">
+                    <button type="button" data-edit-sku="ELE-DISJ-2P20" class="btn-edit-row inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change" aria-label="Editar Disjuntor Bipolar 20A">
+                      <span class="material-symbols-outlined text-[18px]">edit</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Linha 3: Elétrica - Cabo Flexível 2,5 mm² (Cadastro Incompleto RF23 - Sem atributo IP/PDF) -->
+                <tr class="product-row bg-warning-container/10 hover:bg-warning-container/20 transition-colors duration-state-change" data-dept="Elétrica" data-status="Ativo" data-incomplete="true" data-search="cabo flexivel 2,5 mm2 750v azul ele-cab-25-az corfio 7891234560035 rolo 100m">
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <input type="checkbox" aria-label="Selecionar Cabo Flexível 2,5 mm²" class="mt-2 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex items-start gap-gutter-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCOYKdmuxO8kRPcN69DqzSLrqTTQNKaTTcnhUMuIt97s2H8XO8ywgSWKdTbPk3xuKADFDAoefNOF9XWwXFxlbXdhzKsUAvT02Zoj6nT6oteHMMd8YX6PLk57Tu_jwc9vKqCKOXEH38-BXrcw1fTdLnMKVMnkDPMO-eL1qsiyxGQ7P0ib2Eullg77qcuJwDkk_Pm_Mt36mozemSUPBKFcIVoOkR-zjl3Uj8tuG5LfEw8bgqk0CqBmsAoBs4rQ" alt="Cabo Flexível 2,5 mm²" class="w-12 h-12 rounded border border-light-outline-variant object-cover bg-light-surface-bright shrink-0">
+                      <div class="flex flex-col gap-0.5">
+                        <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface whitespace-nowrap">Cabo Flexível 2,5 mm²</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">ELE-CAB-25-AZ · CRF-25AZ100</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">EAN: 7891234560035</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Elétrica · Condutores</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">750V · 2,5 mm² (14 AWG)</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">Falta ficha PDF e grau IP</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top tabular-nums">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">18 RL (100m)</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Fraciona MT (mín. 5m)</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top tabular-nums">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface whitespace-nowrap">R$ 219,00 / RL</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">CNPJ: R$ 189,50</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex flex-col items-start gap-gutter-xs">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                        <span data-design-text-token="label-sm">Incompleto</span>
+                      </span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vigência: Ativo</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top text-right">
+                    <button type="button" data-edit-sku="ELE-CAB-25-AZ" class="btn-edit-row inline-flex items-center justify-center w-9 h-9 rounded border border-warning bg-light-surface-container-lowest text-on-warning-container hover:bg-warning-container/40 transition-colors duration-state-change" aria-label="Completar cadastro de Cabo Flexível 2,5 mm²">
+                      <span class="material-symbols-outlined text-[18px]">edit_note</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Linha 4: Hidráulica - Tê Latão 3/4" (Lançamento) -->
+                <tr class="product-row hover:bg-light-surface-container-low/60 transition-colors duration-state-change" data-dept="Hidráulica" data-status="Lançamento" data-incomplete="false" data-search="te roscavel latao 3/4 hid-te-34-lat dn20 bsp 7891234560042">
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <input type="checkbox" aria-label="Selecionar Tê Latão 3/4 BSP" class="mt-2 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex items-start gap-gutter-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1QqyWqq-Rg0das6zNoS5-at6O1kmm41-Adw1x_QSXh4spSFkp7kbV4LVaMnO65ieKVGjMt8wDtN4IQDYRmTK5IH2Q_X3xwbweXnrzlLcnyvfX6CGe6hzsei-3wyblpmtluIHNl5DsGVjOQlXClic15NlzYDtzBbIiGV7cmrFHF2KpMWlevOP375DTYmPEyA2qYIp3LldDdNPMfygBU3QuPKSvjq-qkEtxy43ua0zxAaWPwR_HZGLfu_w0-w" alt="Tê Latão 3/4 BSP" class="w-12 h-12 rounded border border-light-outline-variant object-cover bg-light-surface-bright shrink-0">
+                      <div class="flex flex-col gap-0.5">
+                        <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface whitespace-nowrap">Tê Latão 3/4&#34; BSP</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">HID-TE-34-LAT · DEC-TE34</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">EAN: 7891234560042</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Hidráulica · Conexões</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">3/4&#34; (DN20) · 20 bar · Latão</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Rosca BSP · Máx 110 °C</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top tabular-nums">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">12 UN</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-warning">Baixo estoque</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top tabular-nums">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">R$ 64,20</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">CNPJ: R$ 55,00</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex flex-col items-start gap-gutter-xs">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Lançamento</span>
+                      </span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cadastro 100%</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top text-right">
+                    <button type="button" data-edit-sku="HID-TE-34-LAT" class="btn-edit-row inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change" aria-label="Editar Tê Latão 3/4 BSP">
+                      <span class="material-symbols-outlined text-[18px]">edit</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Linha 5: Hidráulica - Mangueira Hidráulica R2 (Cadastro Incompleto RF23 - Sem Foto) -->
+                <tr class="product-row bg-warning-container/10 hover:bg-warning-container/20 transition-colors duration-state-change" data-dept="Hidráulica" data-status="Ativo" data-incomplete="true" data-search="mangueira hidraulica alta pressao r2 1/2 hid-mng-r2-12">
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <input type="checkbox" aria-label="Selecionar Mangueira R2 1/2" class="mt-2 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex items-start gap-gutter-sm">
+                      <div class="w-12 h-12 rounded border border-dashed border-warning bg-warning-container/30 flex items-center justify-center text-warning shrink-0" title="Sem foto principal">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">no_photography</span>
+                      </div>
+                      <div class="flex flex-col gap-0.5">
+                        <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface whitespace-nowrap">Mangueira R2 1/2&#34;</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">HID-MNG-R2-12 · PRK-R2AT08</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">Sem foto principal</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary whitespace-nowrap">Hidráulica · Alta Pressão</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">1/2&#34; (DN12) · 275 bar · Aço</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Máx 100 °C · Sob encomenda</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top tabular-nums">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">0 MT</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sob encomenda (3d)</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top tabular-nums">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-primary">Sob consulta</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Regra especial (RF09)</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex flex-col items-start gap-gutter-xs">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                        <span data-design-text-token="label-sm">Incompleto</span>
+                      </span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vigência: Ativo</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top text-right">
+                    <button type="button" data-edit-sku="HID-MNG-R2-12" class="btn-edit-row inline-flex items-center justify-center w-9 h-9 rounded border border-warning bg-light-surface-container-lowest text-on-warning-container hover:bg-warning-container/40 transition-colors duration-state-change" aria-label="Completar cadastro de Mangueira R2 1/2">
+                      <span class="material-symbols-outlined text-[18px]">edit_note</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Linha 6: Elétrica - Quadro Sobrepor Antigo (Fora de Linha com Substituto RF25) -->
+                <tr class="product-row bg-light-surface-container-low/40 hover:bg-light-surface-container-low transition-colors duration-state-change" data-dept="Elétrica" data-status="Fora de linha" data-incomplete="false" data-search="quadro distribuicao 12 disjuntores sobrepor ele-qdc-12-ant">
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <input type="checkbox" aria-label="Selecionar Quadro 12 Disj. Série I" class="mt-2 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex items-start gap-gutter-sm">
+                      <div class="w-12 h-12 rounded border border-light-outline-variant bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">electrical_services</span>
+                      </div>
+                      <div class="flex flex-col gap-0.5">
+                        <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface whitespace-nowrap">Quadro 12 Disj. Série I</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">SKU: ELE-QDC-12-ANT</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary">Substituto: ELE-QDC-12-PRO</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Elétrica · Quadros</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">400V · 63A · IP40 · Sobrepor</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Descontinuado</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top tabular-nums">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">0 UN</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sem reposição</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top tabular-nums">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface-variant line-through">R$ 118,00</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Oculto no catálogo</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top">
+                    <div class="flex flex-col items-start gap-gutter-xs">
+                      <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm whitespace-nowrap shrink-0">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">block</span>
+                        <span data-design-text-token="label-sm">Fora de linha</span>
+                      </span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Redireciona substituto</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm align-top text-right">
+                    <button type="button" data-edit-sku="ELE-QDC-12-ANT" class="btn-edit-row inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change" aria-label="Editar Quadro 12 Disj. Série I">
+                      <span class="material-symbols-outlined text-[18px]">edit</span>
+                    </button>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Rodapé da tabela com paginação -->
+          <footer class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+              Página 1 de 247 · Última sincronização ERP há 14 min
+            </span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" disabled class="px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant font-label text-label-sm cursor-not-allowed">Anterior</button>
+              <button type="button" class="px-gutter-sm py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">1</button>
+              <button type="button" class="px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm tabular-nums hover:bg-light-surface-container">2</button>
+              <button type="button" class="px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm tabular-nums hover:bg-light-surface-container">3</button>
+              <button type="button" class="px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">Próxima</button>
+            </div>
+          </footer>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Drawer Lateral de Cadastro / Edição de Peça com Atributos Dinâmicos (RF01, RF02, RF03, RF04, RF09, RF15, RF25) -->
+  <div id="product-drawer-backdrop" class="fixed inset-0 z-40 bg-light-inverse-surface/40 hidden" aria-hidden="true">
+    <div class="fixed inset-y-0 right-0 w-full max-w-2xl bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl flex flex-col">
+      <!-- Header do Drawer -->
+      <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md bg-light-surface-container-low">
+        <div class="flex flex-col gap-0.5">
+          <h2 id="drawer-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            Cadastro de Peça e Atributos Técnicos
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Os campos técnicos abaixo se adaptam automaticamente à categoria selecionada (RF01).
+          </span>
+        </div>
+        <button id="btn-close-drawer" type="button" aria-label="Fechar painel de edição" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+
+      <!-- Corpo Rolável do Drawer -->
+      <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Seletor de Categoria Dinâmica (RF01) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Departamento da peça (altera campos técnicos)</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="tab-hidraulica" type="button" class="flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+              <span data-design-text-token="label-lg">Hidráulica</span>
+            </button>
+            <button id="tab-eletrica" type="button" class="flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-lg">Elétrica</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Identificação e Múltiplos Códigos (RF02) -->
+        <fieldset class="flex flex-col gap-gutter-md p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low/40">
+          <legend class="px-gutter-xs font-label text-label-md text-light-primary">Identificação e Múltiplos Códigos (RF02)</legend>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Nome técnico da peça</span>
+              <input id="drawer-name" type="text" value="Registro Esfera 50mm" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Código interno (SKU)</span>
+              <input id="drawer-sku" type="text" value="HID-REG-50-PVC" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Código de barras (EAN)</span>
+              <input type="text" value="7891234560011" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Código do fabricante</span>
+              <input type="text" value="TIG-270050" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Códigos equivalentes / similares</span>
+              <input type="text" value="AMANCO-9124, KRONA-0441" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Atributos Dinâmicos: HIDRÁULICA (RF01) -->
+        <fieldset id="fields-hidraulica" class="flex flex-col gap-gutter-md p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low/40">
+          <legend class="px-gutter-xs font-label text-label-md text-light-primary">Atributos Técnicos — Hidráulica (RF01)</legend>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Diâmetro nominal (mm / pol)</span>
+              <input type="text" value="DN50 (1.1/2&#34;)" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Tipo de rosca / conexão</span>
+              <input type="text" value="Soldável (Cola PVC)" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pressão máxima de trabalho</span>
+              <input type="text" value="16 bar (PN16 / 232 PSI)" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Material e Temperatura máxima</span>
+              <input type="text" value="PVC Marrom · Máx. 45 °C" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Atributos Dinâmicos: ELÉTRICA (RF01) -->
+        <fieldset id="fields-eletrica" class="hidden flex flex-col gap-gutter-md p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low/40">
+          <legend class="px-gutter-xs font-label text-label-md text-light-secondary">Atributos Técnicos — Elétrica (RF01)</legend>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Tensão nominal</span>
+              <input type="text" value="230 / 400 V" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Corrente / Potência</span>
+              <input type="text" value="20 A · Curva C (3 kA)" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Bitola / Seção máxima</span>
+              <input type="text" value="Até 25 mm² (4 AWG)" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Grau de proteção IP e Frequência</span>
+              <input type="text" value="IP20 · 50/60 Hz" class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Unidade, Preço, Vigência e Mídia Técnica (RF03, RF04, RF09, RF15, RF25) -->
+        <fieldset class="flex flex-col gap-gutter-md p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low/40">
+          <legend class="px-gutter-xs font-label text-label-md text-light-primary">Comercial, Vigência e Mídia Técnica</legend>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Unidade (RF03)</span>
+              <select class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+                <option>UN (Unidade)</option>
+                <option>MT (Metro)</option>
+                <option>RL (Rolo)</option>
+                <option>CX (Caixa)</option>
+                <option>KIT (Conjunto)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Regra de preço (RF09)</span>
+              <select class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+                <option>Público + Revenda CNPJ</option>
+                <option>Ocultar p/ visitantes</option>
+                <option>Sob consulta</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Vigência (RF25)</span>
+              <select class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+                <option>Ativo</option>
+                <option>Lançamento</option>
+                <option>Inativo</option>
+                <option>Fora de linha</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Alerta técnico crítico (RF15)</span>
+            <input type="text" value="Uso exclusivo para água fria (máx. 45 °C)." class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+          </label>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm pt-gutter-xs">
+            <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">image</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Foto principal OK</span>
+            </div>
+            <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">picture_as_pdf</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Datasheet PDF OK</span>
+            </div>
+            <div class="p-gutter-sm rounded border border-dashed border-light-outline bg-light-surface-container-lowest flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">architecture</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">+ Desenho técnico</span>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- Rodapé do Drawer -->
+      <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-end gap-gutter-sm">
+        <button id="btn-cancel-drawer" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button id="btn-save-drawer" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Salvar peça</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('search-input');
+      const filterDept = document.getElementById('filter-dept');
+      const filterStatus = document.getElementById('filter-status');
+      const filterIncomplete = document.getElementById('filter-incomplete-only');
+      const btnReset = document.getElementById('btn-reset-filters');
+      const cardIncomplete = document.getElementById('card-filter-incomplete');
+      const rows = Array.from(document.querySelectorAll('.product-row'));
+      const countLabel = document.getElementById('table-count-label');
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const dept = filterDept.value;
+        const status = filterStatus.value;
+        const incOnly = filterIncomplete.checked;
+
+        let visible = 0;
+        rows.forEach((row) => {
+          const matchesSearch = !q || (row.dataset.search || '').includes(q);
+          const matchesDept = dept === 'all' || row.dataset.dept === dept;
+          const matchesStatus = status === 'all' || row.dataset.status === status;
+          const matchesInc = !incOnly || row.dataset.incomplete === 'true';
+
+          const show = matchesSearch && matchesDept && matchesStatus && matchesInc;
+          row.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        countLabel.textContent = 'Exibindo ' + visible + ' de 1.482 peças';
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      filterDept.addEventListener('change', applyFilters);
+      filterStatus.addEventListener('change', applyFilters);
+      filterIncomplete.addEventListener('change', applyFilters);
+      btnReset.addEventListener('click', () => {
+        searchInput.value = '';
+        filterDept.value = 'all';
+        filterStatus.value = 'all';
+        filterIncomplete.checked = false;
+        applyFilters();
+      });
+      cardIncomplete.addEventListener('click', () => {
+        filterIncomplete.checked = !filterIncomplete.checked;
+        applyFilters();
+      });
+
+      // Drawer de Cadastro / Edição
+      const drawerBackdrop = document.getElementById('product-drawer-backdrop');
+      const btnNew = document.getElementById('btn-new-product');
+      const btnClose = document.getElementById('btn-close-drawer');
+      const btnCancel = document.getElementById('btn-cancel-drawer');
+      const btnSave = document.getElementById('btn-save-drawer');
+      const tabHid = document.getElementById('tab-hidraulica');
+      const tabEle = document.getElementById('tab-eletrica');
+      const fieldsHid = document.getElementById('fields-hidraulica');
+      const fieldsEle = document.getElementById('fields-eletrica');
+
+      function setDeptTab(dept) {
+        const isHid = dept === 'Hidráulica';
+        fieldsHid.classList.toggle('hidden', !isHid);
+        fieldsEle.classList.toggle('hidden', isHid);
+        tabHid.className = isHid
+          ? 'flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-lg'
+          : 'flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low';
+        tabEle.className = !isHid
+          ? 'flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-lg'
+          : 'flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low';
+      }
+
+      tabHid.addEventListener('click', () => setDeptTab('Hidráulica'));
+      tabEle.addEventListener('click', () => setDeptTab('Elétrica'));
+
+      function openDrawer(dept) {
+        if (dept) setDeptTab(dept);
+        drawerBackdrop.classList.remove('hidden');
+        drawerBackdrop.setAttribute('aria-hidden', 'false');
+      }
+      function closeDrawer() {
+        drawerBackdrop.classList.add('hidden');
+        drawerBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      btnNew.addEventListener('click', () => openDrawer('Hidráulica'));
+      btnClose.addEventListener('click', closeDrawer);
+      btnCancel.addEventListener('click', closeDrawer);
+      btnSave.addEventListener('click', closeDrawer);
+
+      document.querySelectorAll('.btn-edit-row').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('.product-row');
+          openDrawer(row ? row.dataset.dept : 'Hidráulica');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

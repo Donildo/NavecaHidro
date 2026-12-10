@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatórios de Busca e Importação em Massa — Naveca Elétrica e Hidráulica</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F2D8',
+        'on-success-container': '#0B461D',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE6C7',
+        'on-warning-container': '#5A3200',
+        'info': '#005A8D',
+        'on-info': '#FFFFFF',
+        'info-container': '#D6EEFF',
+        'on-info-container': '#00395C',
+        'light-primary': '#0A3615',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#144A22',
+        'light-on-primary-container': '#9CE0A4',
+        'light-secondary': '#B84400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B1A',
+        'light-on-secondary-container': '#4A1800',
+        'light-tertiary': '#52172E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6E2D44',
+        'light-on-tertiary-container': '#ED97B1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6F5',
+        'light-on-background': '#131714',
+        'light-surface': '#F4F6F5',
+        'light-surface-dim': '#D8DFDA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#ECF0ED',
+        'light-surface-container': '#E4EAE6',
+        'light-surface-container-high': '#DCE3DE',
+        'light-surface-container-highest': '#D4DCD7',
+        'light-on-surface': '#131714',
+        'light-surface-variant': '#DCE5DE',
+        'light-on-surface-variant': '#3D4740',
+        'light-outline': '#6B756E',
+        'light-outline-variant': '#D5DDD8',
+        'light-inverse-surface': '#232925',
+        'light-inverse-on-surface': '#EFF3F0',
+        'light-inverse-primary': '#9DD497',
+        'dark-primary': '#9DD497',
+        'dark-on-primary': '#03390C',
+        'dark-primary-container': '#1B4D1E',
+        'dark-on-primary-container': '#87BE82',
+        'dark-secondary': '#FFB595',
+        'dark-on-secondary': '#571E00',
+        'dark-secondary-container': '#F2640F',
+        'dark-on-secondary-container': '#3B1200',
+        'dark-tertiary': '#FFB1C7',
+        'dark-on-tertiary': '#571A31',
+        'dark-tertiary-container': '#6E2D44',
+        'dark-on-tertiary-container': '#ED97B1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111410',
+        'dark-on-background': '#E1E3DC',
+        'dark-surface': '#111410',
+        'dark-surface-dim': '#111410',
+        'dark-surface-bright': '#373A35',
+        'dark-surface-container-lowest': '#0C0F0B',
+        'dark-surface-container-low': '#191C18',
+        'dark-surface-container': '#1D201C',
+        'dark-surface-container-high': '#282B26',
+        'dark-surface-container-highest': '#333631',
+        'dark-on-surface': '#E1E3DC',
+        'dark-surface-variant': '#41493F',
+        'dark-on-surface-variant': '#C1C9BC',
+        'dark-outline': '#8B9387',
+        'dark-outline-variant': '#41493F',
+        'dark-inverse-surface': '#E1E3DC',
+        'dark-inverse-on-surface': '#2E312D',
+        'dark-inverse-primary': '#376937',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra lateral de navegação administrativa (Paridade de Shell) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-gutter-md gap-gutter-lg lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Marca Naveca -->
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTjL7WeuIQOl1y3RSKArhdS7BMQtHM_bXUIbwEIaof-JKU8mF4CbRHjWPeLpTMUa_H_NTBOVcgBP5Xpr2ZTAJ9hqgpWNHp48ui09OMvDgX6dAPL_CNteaRhplh7O3nqV8WDhImFS4mcZm5K6V0zReQwFn2cKdVP1ZIbrqWx6OQq7jkNTG-oR0cpwUt0U1gZvqFACvnv7duag05EevcrVgBmmZsl9w4lfAdoIRdyOoKGe4RMcR9_vyPXEk" alt="Logo Naveca Elétrica e Hidráulica" class="w-11 h-11 object-contain rounded bg-light-surface-container-low p-1 shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary leading-tight">Naveca</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Gestão de Catálogo</span>
+          </div>
+        </div>
+
+        <!-- Navegação Principal -->
+        <nav aria-label="Menu administrativo" class="flex flex-col gap-gutter-xs">
+          <a href="#produtos" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg">Peças e Produtos</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">1.482</span>
+          </a>
+
+          <a href="#categorias" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+              <span data-design-text-token="label-lg">Categorias e Atributos</span>
+            </span>
+          </a>
+
+          <a href="#kits" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home_repair_service</span>
+              <span data-design-text-token="label-lg">Kits e Conjuntos</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">38</span>
+          </a>
+
+          <a href="#pendencias" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg">Pendências (RF23)</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">24</span>
+            </span>
+          </a>
+
+          <a href="#demanda" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-primary-container text-light-on-primary font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">query_stats</span>
+              <span data-design-text-token="label-lg">Relatórios de Busca</span>
+            </span>
+          </a>
+
+          <a href="#erp" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sync_alt</span>
+              <span data-design-text-token="label-lg">Importação e ERP</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Perfil do Operador (RF11) -->
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-sm shrink-0">
+            RM
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Rafael Mendes</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Administrador de Catálogo</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">verified_user</span>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Cabeçalho Superior (Paridade de Shell) -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Relatórios de Busca e Importação em Massa
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Acompanhe a demanda do catálogo (RF24) e atualize preços, estoques e peças via planilha ou ERP (RF12).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Baixar modelo CSV</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="btn-sync-erp" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-lg">Sincronizar ERP</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Conteúdo Principal -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- Seção 1: Relatórios de Busca e Demanda (RF24) -->
+        <section aria-label="Relatórios de busca e demanda" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Relatórios de Busca e Demanda (RF24)</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Período: Últimos 30 dias</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+
+            <!-- Card 1: Termos mais buscados -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
+                <h3 data-design-text-token="title-sm" class="font-headline text-title-sm text-light-on-surface">Termos mais buscados</h3>
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">trending_up</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-xs">
+                <li class="flex items-center justify-between gap-gutter-sm py-1">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">registro esfera 1/2</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">412 buscas</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm py-1">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">disjuntor bipolar 20a</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">368 buscas</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm py-1">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">cabo flexivel 2,5mm</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">295 buscas</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Card 2: Buscas sem resultado (Oportunidades) -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-warning rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
+                <h3 data-design-text-token="title-sm" class="font-headline text-title-sm text-on-warning-container">Buscas sem resultado</h3>
+                <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">search_off</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-xs">
+                <li class="flex items-center justify-between gap-gutter-sm py-1">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">mangueira r2 1/2 jic</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning tabular-nums">48x · Cadastrar</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm py-1">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">contator 65a 220v</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning tabular-nums">31x · Cadastrar</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm py-1">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">flange inox 2 pol</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning tabular-nums">19x · Cadastrar</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Card 3: Mais adicionados a orçamentos -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
+                <h3 data-design-text-token="title-sm" class="font-headline text-title-sm text-light-on-surface">Mais orçados</h3>
+                <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">request_quote</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-xs">
+                <li class="flex items-center justify-between gap-gutter-sm py-1">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Cabo Flexível 2,5 mm²</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">184 cotações</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm py-1">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Disjuntor Bipolar 20A</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">149 cotações</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm py-1">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Registro Esfera 50mm</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">128 cotações</span>
+                </li>
+              </ul>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Seção 2: Importação em Massa e Integração ERP (RF12) -->
+        <section aria-label="Importação em massa e integração ERP" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Painel de Upload CSV/XLSX (5 cols) -->
+          <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Importar Planilha (RF12)</h2>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Tipo de atualização</span>
+              <select class="w-full px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+                <option>Atualizar preços (Público e CNPJ)</option>
+                <option>Atualizar saldos de estoque</option>
+                <option>Cadastrar novas peças em lote</option>
+              </select>
+            </label>
+
+            <label class="p-gutter-lg rounded-lg border border-dashed border-light-outline bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs cursor-pointer hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">upload_file</span>
+              <span id="csv-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Selecionar arquivo CSV ou XLSX</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Validação automática de SKU e atributos</span>
+              <input id="csv-input" type="file" accept=".csv,.xlsx,.xls" class="sr-only">
+            </label>
+
+            <button id="btn-process-import" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">playlist_add_check</span>
+              <span data-design-text-token="label-lg">Validar e importar lote</span>
+            </button>
+
+            <div id="import-feedback" role="status" class="hidden p-gutter-sm rounded bg-success-container text-on-success-container font-label text-label-sm">
+              Lote validado e enfileirado para processamento.
+            </div>
+          </div>
+
+          <!-- Histórico de Lotes e Sincronização ERP (7 cols) -->
+          <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+            <div class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-light-on-surface">Histórico de Importações e ERP</h2>
+              <span id="erp-status-text" data-design-text-token="label-sm" class="font-label text-label-sm text-success">ERP Conectado · Última sync há 14 min</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low/60 border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Lote / Arquivo</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Registros</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span data-design-text-token="title-sm" class="block font-body text-title-sm text-light-on-surface">Precos_CNPJ_Novembro.xlsx</span>
+                      <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant tabular-nums">LOTE-2026-1124 · Rafael Mendes</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums">340 SKUs</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Concluído</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span data-design-text-token="title-sm" class="block font-body text-title-sm text-light-on-surface">Estoque_Diario_ERP.csv</span>
+                      <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant tabular-nums">LOTE-2026-1122 · Integração ERP</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums">1.482 SKUs</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Concluído</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span data-design-text-token="title-sm" class="block font-body text-title-sm text-light-on-surface">Novos_Itens_Eletrica.xlsx</span>
+                      <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant tabular-nums">LOTE-2026-1120 · Rafael Mendes</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums">28 SKUs</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">2 alertas</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const csvInput = document.getElementById('csv-input');
+      const csvLabel = document.getElementById('csv-label');
+      const btnImport = document.getElementById('btn-process-import');
+      const importFeedback = document.getElementById('import-feedback');
+      const btnSync = document.getElementById('btn-sync-erp');
+      const erpStatus = document.getElementById('erp-status-text');
+
+      csvInput.addEventListener('change', () => {
+        if (csvInput.files && csvInput.files.length > 0) {
+          csvLabel.textContent = 'Arquivo: ' + csvInput.files[0].name;
+        }
+      });
+
+      btnImport.addEventListener('click', () => {
+        importFeedback.classList.remove('hidden');
+      });
+
+      btnSync.addEventListener('click', () => {
+        erpStatus.textContent = 'ERP Conectado · Sincronizado agora';
+      });
+    })();
+  </script>
+
+
+</body></html>

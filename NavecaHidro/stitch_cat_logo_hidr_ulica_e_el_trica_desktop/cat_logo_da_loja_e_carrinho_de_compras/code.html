@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo da Loja e Carrinho de Compras — Naveca Elétrica e Hidráulica</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F2D8',
+        'on-success-container': '#0B461D',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE6C7',
+        'on-warning-container': '#5A3200',
+        'info': '#005A8D',
+        'on-info': '#FFFFFF',
+        'info-container': '#D6EEFF',
+        'on-info-container': '#00395C',
+        'light-primary': '#0A3615',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#144A22',
+        'light-on-primary-container': '#9CE0A4',
+        'light-secondary': '#B84400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B1A',
+        'light-on-secondary-container': '#4A1800',
+        'light-tertiary': '#52172E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6E2D44',
+        'light-on-tertiary-container': '#ED97B1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6F5',
+        'light-on-background': '#131714',
+        'light-surface': '#F4F6F5',
+        'light-surface-dim': '#D8DFDA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#ECF0ED',
+        'light-surface-container': '#E4EAE6',
+        'light-surface-container-high': '#DCE3DE',
+        'light-surface-container-highest': '#D4DCD7',
+        'light-on-surface': '#131714',
+        'light-surface-variant': '#DCE5DE',
+        'light-on-surface-variant': '#3D4740',
+        'light-outline': '#6B756E',
+        'light-outline-variant': '#D5DDD8',
+        'light-inverse-surface': '#232925',
+        'light-inverse-on-surface': '#EFF3F0',
+        'light-inverse-primary': '#9DD497',
+        'dark-primary': '#9DD497',
+        'dark-on-primary': '#03390C',
+        'dark-primary-container': '#1B4D1E',
+        'dark-on-primary-container': '#87BE82',
+        'dark-secondary': '#FFB595',
+        'dark-on-secondary': '#571E00',
+        'dark-secondary-container': '#F2640F',
+        'dark-on-secondary-container': '#3B1200',
+        'dark-tertiary': '#FFB1C7',
+        'dark-on-tertiary': '#571A31',
+        'dark-tertiary-container': '#6E2D44',
+        'dark-on-tertiary-container': '#ED97B1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111410',
+        'dark-on-background': '#E1E3DC',
+        'dark-surface': '#111410',
+        'dark-surface-dim': '#111410',
+        'dark-surface-bright': '#373A35',
+        'dark-surface-container-lowest': '#0C0F0B',
+        'dark-surface-container-low': '#191C18',
+        'dark-surface-container': '#1D201C',
+        'dark-surface-container-high': '#282B26',
+        'dark-surface-container-highest': '#333631',
+        'dark-on-surface': '#E1E3DC',
+        'dark-surface-variant': '#41493F',
+        'dark-on-surface-variant': '#C1C9BC',
+        'dark-outline': '#8B9387',
+        'dark-outline-variant': '#41493F',
+        'dark-inverse-surface': '#E1E3DC',
+        'dark-inverse-on-surface': '#2E312D',
+        'dark-inverse-primary': '#376937',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Cabeçalho da Loja com Logo Naveca -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+
+        <!-- Logo Naveca em Destaque -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTjL7WeuIQOl1y3RSKArhdS7BMQtHM_bXUIbwEIaof-JKU8mF4CbRHjWPeLpTMUa_H_NTBOVcgBP5Xpr2ZTAJ9hqgpWNHp48ui09OMvDgX6dAPL_CNteaRhplh7O3nqV8WDhImFS4mcZm5K6V0zReQwFn2cKdVP1ZIbrqWx6OQq7jkNTG-oR0cpwUt0U1gZvqFACvnv7duag05EevcrVgBmmZsl9w4lfAdoIRdyOoKGe4RMcR9_vyPXEk" alt="Logo Naveca Elétrica e Hidráulica" class="w-12 h-12 object-contain rounded bg-light-surface-container-low p-1 shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary leading-tight">Naveca</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Elétrica e Hidráulica</span>
+          </div>
+        </div>
+
+        <!-- Barra de Busca da Loja -->
+        <div class="flex-1 min-w-[260px] max-w-xl">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="block">
+            <span class="sr-only">Buscar produtos na loja Naveca</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+              <input id="store-search" type="search" placeholder="O que você precisa para sua obra hoje?" class="w-full pl-9 pr-3 py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+        </div>
+
+        <!-- Ações do Cliente -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Minha conta</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="btn-open-cart" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="label-lg">Carrinho</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-surface-container-lowest text-light-secondary font-mono text-mono-sm tabular-nums">2</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Conteúdo da Vitrine -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Banner Institucional com Logo Naveca e Atalhos de Departamento -->
+      <section aria-label="Boas-vindas e departamentos" class="rounded-xl bg-light-primary-container text-light-on-primary p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md max-w-2xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTjL7WeuIQOl1y3RSKArhdS7BMQtHM_bXUIbwEIaof-JKU8mF4CbRHjWPeLpTMUa_H_NTBOVcgBP5Xpr2ZTAJ9hqgpWNHp48ui09OMvDgX6dAPL_CNteaRhplh7O3nqV8WDhImFS4mcZm5K6V0zReQwFn2cKdVP1ZIbrqWx6OQq7jkNTG-oR0cpwUt0U1gZvqFACvnv7duag05EevcrVgBmmZsl9w4lfAdoIRdyOoKGe4RMcR9_vyPXEk" alt="Naveca Elétrica e Hidráulica" class="w-20 h-20 object-contain rounded-lg bg-light-surface-bright p-2 shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary">
+              Peças de Elétrica e Hidráulica para sua obra
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary/90">
+              Escolha os materiais, adicione ao carrinho de compras ou envie como orçamento direto para nossa equipe.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-cat="all" class="cat-pill px-gutter-md py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md">Todos os itens</button>
+          <button type="button" data-cat="Hidráulica" class="cat-pill px-gutter-md py-gutter-sm rounded-full bg-light-surface-bright text-light-on-surface font-label text-label-md hover:bg-light-surface-container">Hidráulica</button>
+          <button type="button" data-cat="Elétrica" class="cat-pill px-gutter-md py-gutter-sm rounded-full bg-light-surface-bright text-light-on-surface font-label text-label-md hover:bg-light-surface-container">Elétrica</button>
+        </div>
+      </section>
+
+      <!-- Grade de Produtos da Loja -->
+      <section aria-label="Produtos em destaque" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Produtos disponíveis</h2>
+          <span id="store-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">4 produtos em estoque</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+          <!-- Produto 1 -->
+          <article class="store-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm" data-cat="Hidráulica" data-search="registro esfera soldavel 50mm tigre hidraulica">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Hidráulica</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Em estoque</span>
+              </div>
+              <div class="h-40 rounded bg-light-surface-bright border border-light-outline-variant flex items-center justify-center p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3E82C9KRjj5gybvq6bAXVQVmwntjdnaMAnSrykFzcfuav_OWfxT2jziZMPJszhIPQsG-B8f2usFAOXtTjmobg2y_sHJiAgp5ThHfb8E2lXPoitsEUH4duN1mpKjy6nQGi5MmeMP4FNIsbusTF5gWt_HD6BffDNJyYowMGne9cHZVqZ8lRGURkG5xjS4ukw1ZsasAVfdV0VoUiDJdplaAtRamkJWio5bNBH8j4ruPqmwerFgO8BY0KKeA-5i88" alt="Registro Esfera Soldável 50mm" class="max-h-32 object-contain">
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Registro Esfera 50mm</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PVC Soldável · Tigre · Água fria</span>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between tabular-nums">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">R$ 48,90</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ UN</span>
+              </div>
+              <button type="button" class="btn-add-cart w-full inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-md hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change" data-id="HID-REG-50" data-name="Registro Esfera 50mm" data-price="48.90" data-img="../../images/prod_registro_esfera.jpg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-md">Adicionar ao carrinho</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Produto 2 -->
+          <article class="store-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm" data-cat="Elétrica" data-search="disjuntor bipolar 20a curva c weg eletrica">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Elétrica</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Em estoque</span>
+              </div>
+              <div class="h-40 rounded bg-light-surface-bright border border-light-outline-variant flex items-center justify-center p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7VLHYqTxFU01lVKSLIvy1uP9tob80mEsnf6NfVKf0w-1VPVzVTvgKklNlY3d9eJ9obaOisiH-6sTHq31LkrDojfew5lvonEIsEUEcBMyujNWkWwZpuQa0tfjQWV9XDy5P9Iwi-I0DbuHLOnok1c_qwYOJlVThAcPsW0qTXrR5EBBwKcHEYjX_-sLrUZJXkaO3TOqAy03zQSGLMJGFDefH7pfpUqOdvp2IUjIpxCnwg71lhukL8DXQM3FlsU8" alt="Disjuntor Bipolar 20A" class="max-h-32 object-contain">
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Disjuntor Bipolar 20A</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Trilha DIN · Curva C · 230/400V</span>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between tabular-nums">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">R$ 34,90</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ UN</span>
+              </div>
+              <button type="button" class="btn-add-cart w-full inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-md hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change" data-id="ELE-DISJ-20" data-name="Disjuntor Bipolar 20A" data-price="34.90" data-img="../../images/prod_disjuntor_din.jpg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-md">Adicionar ao carrinho</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Produto 3 -->
+          <article class="store-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm" data-cat="Elétrica" data-search="cabo flexivel 2,5 mm2 750v rolo 100m eletrica">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Elétrica</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Em estoque</span>
+              </div>
+              <div class="h-40 rounded bg-light-surface-bright border border-light-outline-variant flex items-center justify-center p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCOYKdmuxO8kRPcN69DqzSLrqTTQNKaTTcnhUMuIt97s2H8XO8ywgSWKdTbPk3xuKADFDAoefNOF9XWwXFxlbXdhzKsUAvT02Zoj6nT6oteHMMd8YX6PLk57Tu_jwc9vKqCKOXEH38-BXrcw1fTdLnMKVMnkDPMO-eL1qsiyxGQ7P0ib2Eullg77qcuJwDkk_Pm_Mt36mozemSUPBKFcIVoOkR-zjl3Uj8tuG5LfEw8bgqk0CqBmsAoBs4rQ" alt="Cabo Flexível 2,5 mm²" class="max-h-32 object-contain">
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Cabo Flexível 2,5 mm²</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Rolo 100m · 750V · Azul</span>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between tabular-nums">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">R$ 219,00</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ RL</span>
+              </div>
+              <button type="button" class="btn-add-cart w-full inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-md hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change" data-id="ELE-CAB-25" data-name="Cabo Flexível 2,5 mm²" data-price="219.00" data-img="../../images/prod_cabo_flexivel.jpg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-md">Adicionar ao carrinho</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Produto 4 -->
+          <article class="store-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm" data-cat="Hidráulica" data-search="te latao 3/4 bsp conexao hidraulica">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Hidráulica</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Últimas unid.</span>
+              </div>
+              <div class="h-40 rounded bg-light-surface-bright border border-light-outline-variant flex items-center justify-center p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1QqyWqq-Rg0das6zNoS5-at6O1kmm41-Adw1x_QSXh4spSFkp7kbV4LVaMnO65ieKVGjMt8wDtN4IQDYRmTK5IH2Q_X3xwbweXnrzlLcnyvfX6CGe6hzsei-3wyblpmtluIHNl5DsGVjOQlXClic15NlzYDtzBbIiGV7cmrFHF2KpMWlevOP375DTYmPEyA2qYIp3LldDdNPMfygBU3QuPKSvjq-qkEtxy43ua0zxAaWPwR_HZGLfu_w0-w" alt="Tê Latão 3/4 BSP" class="max-h-32 object-contain">
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Tê Latão 3/4&#34; BSP</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Água fria/quente · 20 bar</span>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between tabular-nums">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">R$ 64,20</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ UN</span>
+              </div>
+              <button type="button" class="btn-add-cart w-full inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-md hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change" data-id="HID-TE-34" data-name="Tê Latão 3/4&#34; BSP" data-price="64.20" data-img="../../images/prod_conexao_latao.jpg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-md">Adicionar ao carrinho</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Gaveta Lateral do Carrinho de Compras -->
+  <div id="cart-drawer" class="fixed inset-0 z-40 bg-light-inverse-surface/40 hidden" aria-hidden="true">
+    <div class="fixed inset-y-0 right-0 w-full max-w-md bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl flex flex-col">
+      <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">shopping_cart</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Meu Carrinho</h2>
+        </div>
+        <button id="btn-close-cart" type="button" aria-label="Fechar carrinho" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+
+      <div id="cart-items-list" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Itens preenchidos via JS -->
+      </div>
+
+      <footer class="p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between tabular-nums">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Subtotal</span>
+          <span id="cart-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">R$ 83,80</span>
+        </div>
+        <a id="whatsapp-checkout-link" href="https://wa.me/5511999999999?text=Ol%C3%A1%20Naveca%2C%20gostaria%20de%20fechar%20meu%20pedido!" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md rounded bg-success text-on-success font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.141-.203-1.219-1.625-1.219-3.094s.766-2.188 1.047-2.484c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.25.219-.313.422-.266.719-.156.297.109 1.875.891 2.188 1.047.313.156.516.234.594.359.078.125.078.734-.172 1.438z"></path></svg>
+          <span data-design-text-token="label-lg">Fechar pedido no WhatsApp</span>
+        </a>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center">Atendimento direto: (11) 99999-9999</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Botão flutuante de WhatsApp da loja -->
+  <a href="https://wa.me/5511999999999?text=Ol%C3%A1%20Naveca%2C%20preciso%20de%20ajuda%20no%20cat%C3%A1logo." target="_blank" rel="noopener noreferrer" aria-label="Falar com a Naveca no WhatsApp" class="fixed bottom-6 right-6 z-30 inline-flex items-center gap-gutter-sm h-12 px-gutter-md rounded-full bg-success text-on-success shadow-lg hover:opacity-90 transition-opacity duration-state-change">
+    <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.141-.203-1.219-1.625-1.219-3.094s.766-2.188 1.047-2.484c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.25.219-.313.422-.266.719-.156.297.109 1.875.891 2.188 1.047.313.156.516.234.594.359.078.125.078.734-.172 1.438z"></path></svg>
+    <span data-design-text-token="label-lg" class="font-label text-label-lg">WhatsApp Loja</span>
+  </a>
+
+  <script data-stitch-original-script="dcde4199b6808947===../../images/prod_registro_esfera.jpg|||b682efcc11830aa8===../../images/prod_disjuntor_din.jpg">
+    (function () {
+      const cartDrawer = document.getElementById('cart-drawer');
+      const btnOpenCart = document.getElementById('btn-open-cart');
+      const btnCloseCart = document.getElementById('btn-close-cart');
+      const cartList = document.getElementById('cart-items-list');
+      const cartBadge = document.getElementById('cart-badge');
+      const cartTotal = document.getElementById('cart-total');
+      const searchInput = document.getElementById('store-search');
+      const catPills = Array.from(document.querySelectorAll('.cat-pill'));
+      const storeCards = Array.from(document.querySelectorAll('.store-card'));
+      const storeCount = document.getElementById('store-count');
+
+      let activeCat = 'all';
+      const cart = [
+        { id: 'HID-REG-50', name: 'Registro Esfera 50mm', price: 48.90, qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrD3E82C9KRjj5gybvq6bAXVQVmwntjdnaMAnSrykFzcfuav_OWfxT2jziZMPJszhIPQsG-B8f2usFAOXtTjmobg2y_sHJiAgp5ThHfb8E2lXPoitsEUH4duN1mpKjy6nQGi5MmeMP4FNIsbusTF5gWt_HD6BffDNJyYowMGne9cHZVqZ8lRGURkG5xjS4ukw1ZsasAVfdV0VoUiDJdplaAtRamkJWio5bNBH8j4ruPqmwerFgO8BY0KKeA-5i88' },
+        { id: 'ELE-DISJ-20', name: 'Disjuntor Bipolar 20A', price: 34.90, qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrC7VLHYqTxFU01lVKSLIvy1uP9tob80mEsnf6NfVKf0w-1VPVzVTvgKklNlY3d9eJ9obaOisiH-6sTHq31LkrDojfew5lvonEIsEUEcBMyujNWkWwZpuQa0tfjQWV9XDy5P9Iwi-I0DbuHLOnok1c_qwYOJlVThAcPsW0qTXrR5EBBwKcHEYjX_-sLrUZJXkaO3TOqAy03zQSGLMJGFDefH7pfpUqOdvp2IUjIpxCnwg71lhukL8DXQM3FlsU8' }
+      ];
+
+      function formatBRL(v) {
+        return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function renderCart() {
+        cartList.innerHTML = '';
+        let total = 0;
+        let count = 0;
+
+        cart.forEach((item, idx) => {
+          total += item.price * item.qty;
+          count += item.qty;
+          const row = document.createElement('div');
+          row.className = 'p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-gutter-sm';
+          row.innerHTML = `
+            <div class="flex items-center gap-gutter-sm">
+              <img src="${item.img}" alt="${item.name}" class="w-12 h-12 rounded border border-light-outline-variant object-contain bg-light-surface-bright shrink-0">
+              <div class="flex flex-col">
+                <span class="font-body text-title-sm text-light-on-surface">${item.name}</span>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">${formatBRL(item.price)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-idx="${idx}" data-delta="-1" class="cart-qty-btn w-7 h-7 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono">-</button>
+              <span class="w-6 text-center font-mono text-mono-sm tabular-nums">${item.qty}</span>
+              <button type="button" data-idx="${idx}" data-delta="1" class="cart-qty-btn w-7 h-7 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono">+</button>
+            </div>
+          `;
+          cartList.appendChild(row);
+        });
+
+        cartBadge.textContent = String(count);
+        cartTotal.textContent = formatBRL(total);
+
+        const waLink = document.getElementById('whatsapp-checkout-link');
+        if (waLink) {
+          const lines = cart.map(i => `- ${i.qty}x ${i.name} (${formatBRL(i.price * i.qty)})`);
+          const msg = `Olá Naveca! Gostaria de fechar meu pedido:\n${lines.join('\n')}\nTotal: ${formatBRL(total)}`;
+          waLink.href = 'https://wa.me/5511999999999?text=' + encodeURIComponent(msg);
+        }
+
+        cartList.querySelectorAll('.cart-qty-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.idx, 10);
+            const delta = parseInt(btn.dataset.delta, 10);
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            renderCart();
+          });
+        });
+      }
+
+      document.querySelectorAll('.btn-add-cart').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const existing = cart.find(i => i.id === id);
+          if (existing) {
+            existing.qty++;
+          } else {
+            cart.push({ id, name: btn.dataset.name, price: parseFloat(btn.dataset.price), qty: 1, img: btn.dataset.img });
+          }
+          renderCart();
+          cartDrawer.classList.remove('hidden');
+          cartDrawer.setAttribute('aria-hidden', 'false');
+        });
+      });
+
+      btnOpenCart.addEventListener('click', () => {
+        cartDrawer.classList.remove('hidden');
+        cartDrawer.setAttribute('aria-hidden', 'false');
+      });
+      btnCloseCart.addEventListener('click', () => {
+        cartDrawer.classList.add('hidden');
+        cartDrawer.setAttribute('aria-hidden', 'true');
+      });
+
+      function filterStore() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        let visible = 0;
+        storeCards.forEach((card) => {
+          const okCat = activeCat === 'all' || card.dataset.cat === activeCat;
+          const okSearch = !q || (card.dataset.search || '').includes(q);
+          const show = okCat && okSearch;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        storeCount.textContent = visible + (visible === 1 ? ' produto em estoque' : ' produtos em estoque');
+      }
+
+      catPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCat = pill.dataset.cat;
+          catPills.forEach((p) => {
+            const active = p === pill;
+            p.className = active
+              ? 'cat-pill px-gutter-md py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md'
+              : 'cat-pill px-gutter-md py-gutter-sm rounded-full bg-light-surface-bright text-light-on-surface font-label text-label-md hover:bg-light-surface-container';
+          });
+          filterStore();
+        });
+      });
+
+      searchInput.addEventListener('input', filterStore);
+      renderCart();
+    })();
+  </script>
+
+
+</body></html>

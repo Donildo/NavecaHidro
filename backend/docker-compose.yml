@@ -1,0 +1,64 @@
+name: naveca
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: naveca
+      POSTGRES_PASSWORD: naveca
+      POSTGRES_DB: naveca
+    ports:
+      - "5440:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U naveca"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6390:6379"
+
+  api:
+    build: .
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://naveca:naveca@db:5432/naveca
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/srv/app
+      - ./alembic:/srv/alembic
+      - ./storage:/srv/storage
+      - ./amostras:/srv/amostras
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  worker:
+    build: .
+    command: celery -A app.worker worker --loglevel=info --concurrency=2
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://naveca:naveca@db:5432/naveca
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./app:/srv/app
+      - ./storage:/srv/storage
+      - ./amostras:/srv/amostras
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+volumes:
+  pgdata:
