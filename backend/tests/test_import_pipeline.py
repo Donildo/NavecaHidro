@@ -27,7 +27,7 @@ def test_sample_spreadsheet_imports_everything(db):
     cabo = db.scalar(select(Product).where(Product.sku == "ELE-CAB-25-AZ"))
     assert cabo.attributes["bitola"] == "2,5 mm²"
     assert cabo.fractionable is True and cabo.min_fraction == Decimal("5")
-    assert cabo.sale_unit == "RL"
+    assert cabo.sale_unit == "MT"
     assert "corfio" in cabo.search_text
 
 

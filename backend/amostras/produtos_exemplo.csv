@@ -6,7 +6,7 @@ HID-MNG-R2-12;"Mangueira R2 1/2""";Parker;Hidráulica;Alta Pressão;;PRK-R2AT08;
 HID-COL-175;Adesivo Plástico PVC 175g;Tigre;Hidráulica;Adesivos e Vedação;7891234560056;TIG-COL175;;24,90;21,00;80;;UN;12;;;Ativo;;;;;;;;;;;
 HID-VED-1850;Fita Veda-Rosca 18mm x 50m;Tigre;Hidráulica;Adesivos e Vedação;7891234560063;TIG-VED18;;12,50;10,40;200;;UN;10;;;Ativo;;18mm;;;;;;;;;
 ELE-DISJ-2P20;Disjuntor Bipolar 20A Curva C;WEG;Elétrica;Proteção;7891234560025;MDW-C20-2;"SCH-EZ9F;SIE-5SL";34,90;28,40;84;;UN;12;;;Ativo;;;;;;;230/400V;20A;;IP20;C
-ELE-CAB-25-AZ;Cabo Flexível 2,5 mm² Azul 750V;Corfio;Elétrica;Condutores;7891234560032;CRF-25AZ100;;219,00;189,50;18;;RL;;Sim;5;Ativo;Fraciona por metro (mínimo 5 m).;;;;;;750V;24A;2,5mm2;;
+ELE-CAB-25-AZ;Cabo Flexível 2,5 mm² Azul 750V;Corfio;Elétrica;Condutores;7891234560032;CRF-25AZ100;;2,39;2,05;1800;;metro;;Sim;5;Ativo;Vendido por metro (mínimo 5 m).;;;;;;750V;24A;2,5mm2;;
 ELE-QDC-18-IP65;Quadro Hermético IP65 18 Módulos;Steck;Elétrica;Quadros;7891234560070;STCK-18;;189,00;162,00;25;;UN;;;;Ativo;;;;;;;400V;;;IP65;
 ELE-QDC-12-ANT;Quadro 12 Disjuntores Série I;Steck;Elétrica;Quadros;;STCK-12-I;;118,00;;0;;UN;;;;Fora de linha;Descontinuado pelo fabricante.;;;;;;400V;63A;;IP40;
 ELE-QDC-12-PRO;Quadro 12 Disjuntores Série Pro;Steck;Elétrica;Quadros;7891234560094;STCK-12-PRO;;132,00;115,00;30;;UN;;;;Ativo;;;;;;;400V;63A;;IP40;

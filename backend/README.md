@@ -86,6 +86,7 @@ Os campos aceitos estão em `GET /admin/imports/fields`.
 | `GET /catalog/filters` | filtros técnicos montados pelos atributos cadastrados |
 | `GET /catalog/suggest?q=` | autocompletar da busca |
 | `GET /catalog/compare?ids=1,2,3` | comparador lado a lado (RF21) |
+| `POST /cart/quote` | preço, estoque, subtotais e avisos do carrinho para o perfil de quem está vendo (não grava nada) |
 | `POST /auth/login` · `GET /auth/me` | login JWT |
 | `GET /admin/products?only_pending=true` | pendências de cadastro (RF23) |
 | `GET /admin/reports/searches` | mais buscados e buscas sem resultado (RF24) |

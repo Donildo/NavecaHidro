@@ -64,6 +64,8 @@ class ProductCard(ORM):
     attributes: dict
     sale_unit: str
     pack_qty: int | None
+    fractionable: bool = False
+    min_fraction: Decimal | None = None
     manufacturer_code: str | None = None
     technical_note: str | None = None  # alerta técnico (RF15), aparece no card
     price: PriceOut | None = None  # None = preço oculto para este visitante
@@ -82,8 +84,6 @@ class SpecOut(BaseModel):
 class ProductDetail(ProductCard):
     codes: list[CodeOut]
     media: list[MediaOut]
-    fractionable: bool
-    min_fraction: Decimal | None
     substitute: ProductRef | None = None
     specs: list[SpecOut] = []
 

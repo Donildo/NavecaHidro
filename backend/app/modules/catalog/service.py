@@ -30,7 +30,7 @@ from app.schemas.catalog import (
 SORTS = {"relevancia", "nome", "menor_preco", "maior_preco"}
 
 
-def _load_options():
+def load_options():
     return (
         joinedload(Product.category).joinedload(Category.department),
         selectinload(Product.prices),
@@ -176,7 +176,7 @@ def list_products(
     count_stmt = _base_filters(select(func.count(Product.id)), **filters)
     total = db.scalar(count_stmt) or 0
 
-    stmt = _base_filters(select(Product), **filters).options(*_load_options())
+    stmt = _base_filters(select(Product), **filters).options(*load_options())
     if sort in ("menor_preco", "maior_preco"):
         price_sq = (
             select(ProductPrice.value)
@@ -205,7 +205,7 @@ def get_by_slug(db: Session, slug: str) -> Product | None:
         select(Product)
         .where(Product.slug == slug, Product.status != ProductStatus.INATIVO)
         .options(
-            *_load_options(),
+            *load_options(),
             selectinload(Product.codes),
             selectinload(Product.media),
             joinedload(Product.substitute),
@@ -218,7 +218,7 @@ def get_many(db: Session, ids: list[int]) -> list[Product]:
         db.scalars(
             select(Product)
             .where(Product.id.in_(ids), Product.status.in_(PUBLIC_STATUSES))
-            .options(*_load_options(), selectinload(Product.codes), selectinload(Product.media))
+            .options(*load_options(), selectinload(Product.codes), selectinload(Product.media))
         )
         .unique()
         .all()
