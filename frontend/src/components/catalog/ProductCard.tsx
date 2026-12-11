@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import type { ProductCard as Product } from "@/lib/api/types";
 import { deptIcon, deptTextClass } from "@/lib/departments";
+import { qtyRules } from "@/lib/quantity";
 import { formatBRL, formatQty, unitLabel } from "@/lib/format";
 import { CompareToggle } from "@/components/product/CompareToggle";
 
@@ -106,6 +107,7 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="flex items-center justify-between gap-gutter-sm">
           <CompareToggle item={{ id: product.id, slug: product.slug, name: product.name }} />
           <AddToCartButton
+            qty={qtyRules(product).min}
             item={{ sku: product.sku, slug: product.slug, name: product.name, unit: product.sale_unit }}
           />
         </div>

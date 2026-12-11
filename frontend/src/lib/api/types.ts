@@ -12,3 +12,5 @@ export type DepartmentCount = S["DepartmentCount"];
 export type SuggestItem = S["SuggestItem"];
 export type UserOut = S["UserOut"];
 export type SpecOut = S["SpecOut"];
+export type CartQuote = S["CartQuote"];
+export type CartLine = S["CartLine"];

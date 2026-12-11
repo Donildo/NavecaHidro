@@ -58,15 +58,22 @@ Esta versão tem mudanças importantes (veja `AGENTS.md`):
 ```
 src/
   app/
-    (loja)/            páginas da loja: catálogo (/), carrinho, login, nao-achou
+    (loja)/            páginas da loja: catálogo (/), produto/[slug], comparar, carrinho, login, nao-achou
     api/backend/       proxy para o FastAPI
     globals.css        tokens do design
   components/
-    layout/            Header, Footer, busca, tema claro/escuro, providers
+    layout/            Header, Footer, busca, tema claro/escuro, botão do WhatsApp, providers
+    catalog/           card, filtros, ordenação, paginação
+    product/           ficha técnica e comparador
+    cart/              gaveta, página do carrinho, quantidade, envio pelo WhatsApp
     ui/                componentes básicos (Icon...)
   lib/
     api/               clientes e tipos da API
-    stores/cart.ts     carrinho (salvo no navegador)
+    stores/cart.ts     carrinho e opções do pedido (salvos no navegador; preço sempre relido da API)
+    stores/compare.ts  peças marcadas para comparar
+    whatsapp.ts        texto do pedido enviado ao WhatsApp da loja
+    quantity.ts        regras de quantidade (peça fracionada, mínimo)
+    units.ts           conversor de pressão e bitola
     format.ts          R$, quantidades e unidades
     env.ts             variáveis de ambiente
 ```

@@ -6,16 +6,10 @@ import { useEffect, useId, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import type { ProductDetail } from "@/lib/api/types";
 import { formatBRL, formatQty, unitLabel } from "@/lib/format";
+import { qtyRules } from "@/lib/quantity";
 import { useCart } from "@/lib/stores/cart";
 
 import { CompareToggle } from "./CompareToggle";
-
-/** Passo e mínimo da quantidade: peça fracionável (cabo, mangueira) aceita decimais. */
-function qtyRules(p: ProductDetail) {
-  if (!p.fractionable) return { min: 1, step: 1 };
-  const frac = Number(p.min_fraction ?? "0.1") || 0.1;
-  return { min: frac, step: frac };
-}
 
 function Price({ product }: { product: ProductDetail }) {
   const { price } = product;
@@ -74,7 +68,8 @@ function Price({ product }: { product: ProductDetail }) {
 
 export function BuyBox({ product }: { product: ProductDetail }) {
   const add = useCart((s) => s.add);
-  const { min, step } = qtyRules(product);
+  const rules = qtyRules(product);
+  const { min } = rules;
   const [qty, setQty] = useState(String(min));
   const [added, setAdded] = useState(false);
   const qtyId = useId();
@@ -87,7 +82,10 @@ export function BuyBox({ product }: { product: ProductDetail }) {
   }, [added]);
 
   const n = Number(qty.replace(",", "."));
-  const valid = Number.isFinite(n) && n >= min;
+  const valid =
+    Number.isFinite(n) &&
+    n >= min &&
+    (rules.decimals ? Math.round(n * 100) === n * 100 : Number.isInteger(n));
   const unavailable = product.stock?.status === "indisponivel";
 
   function onAdd() {
@@ -124,7 +122,7 @@ export function BuyBox({ product }: { product: ProductDetail }) {
             type="number"
             inputMode="decimal"
             min={min}
-            step={step}
+            step={rules.decimals ? "any" : 1}
             value={qty}
             onChange={(e) => setQty(e.target.value)}
             aria-invalid={!valid}

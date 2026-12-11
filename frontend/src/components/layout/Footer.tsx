@@ -1,12 +1,6 @@
 import { Icon } from "@/components/ui/Icon";
 import { WHATSAPP_NUMBER } from "@/lib/env";
-
-function formatPhone(digits: string) {
-  // 5511999999999 -> (11) 99999-9999
-  const local = digits.startsWith("55") ? digits.slice(2) : digits;
-  const m = local.match(/^(\d{2})(\d{4,5})(\d{4})$/);
-  return m ? `(${m[1]}) ${m[2]}-${m[3]}` : digits;
-}
+import { formatPhone } from "@/lib/phone";
 
 export function Footer() {
   return (

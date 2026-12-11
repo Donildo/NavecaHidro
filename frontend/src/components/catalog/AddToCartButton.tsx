@@ -5,9 +5,14 @@ import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { type CartItem, useCart } from "@/lib/stores/cart";
 
-type Props = { item: Omit<CartItem, "qty">; className?: string };
+type Props = {
+  item: Omit<CartItem, "qty">;
+  /** Quantidade adicionada a cada clique (peça fracionada começa na fração mínima). */
+  qty?: number;
+  className?: string;
+};
 
-export function AddToCartButton({ item, className = "" }: Props) {
+export function AddToCartButton({ item, qty = 1, className = "" }: Props) {
   const add = useCart((s) => s.add);
   const [added, setAdded] = useState(false);
 
@@ -21,7 +26,7 @@ export function AddToCartButton({ item, className = "" }: Props) {
     <button
       type="button"
       onClick={() => {
-        add(item);
+        add(item, qty);
         setAdded(true);
       }}
       className={`inline-flex items-center gap-gutter-xs rounded px-gutter-sm py-1.5 font-label text-label-md transition-colors duration-state-change ${

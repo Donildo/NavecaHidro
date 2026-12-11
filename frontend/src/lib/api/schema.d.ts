@@ -146,6 +146,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/cart/quote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quote
+         * @description Preço, estoque e avisos das peças do carrinho, para o perfil de quem está vendo.
+         *
+         *     Não grava nada: o pedido em si é enviado pelo WhatsApp da loja.
+         */
+        post: operations["quote_cart_quote_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/products": {
         parameters: {
             query?: never;
@@ -477,6 +499,69 @@ export interface components {
              */
             force: boolean;
         };
+        /** CartItemIn */
+        CartItemIn: {
+            /** Sku */
+            sku: string;
+            /** Qty */
+            qty: number | string;
+        };
+        /**
+         * CartLine
+         * @description Uma linha do carrinho já com o preço do perfil de quem está vendo.
+         *
+         *     status: ok | fora_linha | nao_encontrado
+         *     warnings (códigos; o texto fica no frontend):
+         *       sob_consulta, sem_estoque, estoque_insuficiente, encomenda,
+         *       abaixo_fracao_minima, nao_fraciona
+         */
+        CartLine: {
+            /** Sku */
+            sku: string;
+            /** Qty */
+            qty: string;
+            /** Status */
+            status: string;
+            product?: components["schemas"]["ProductCard"] | null;
+            substitute?: components["schemas"]["ProductRef"] | null;
+            /**
+             * Fractionable
+             * @default false
+             */
+            fractionable: boolean;
+            /** Min Fraction */
+            min_fraction?: string | null;
+            /** Subtotal */
+            subtotal?: string | null;
+            /** Cnpj Subtotal */
+            cnpj_subtotal?: string | null;
+            /**
+             * Warnings
+             * @default []
+             */
+            warnings: string[];
+        };
+        /** CartQuote */
+        CartQuote: {
+            /** Lines */
+            lines: components["schemas"]["CartLine"][];
+            /** Total */
+            total: string | null;
+            /** Cnpj Total */
+            cnpj_total?: string | null;
+            /**
+             * Has On Request
+             * @default false
+             */
+            has_on_request: boolean;
+            /** Prices Visible */
+            prices_visible: boolean;
+        };
+        /** CartQuoteIn */
+        CartQuoteIn: {
+            /** Items */
+            items: components["schemas"]["CartItemIn"][];
+        };
         /** CategoryOut */
         CategoryOut: {
             /** Slug */
@@ -634,6 +719,13 @@ export interface components {
             sale_unit: string;
             /** Pack Qty */
             pack_qty: number | null;
+            /**
+             * Fractionable
+             * @default false
+             */
+            fractionable: boolean;
+            /** Min Fraction */
+            min_fraction?: string | null;
             /** Manufacturer Code */
             manufacturer_code?: string | null;
             /** Technical Note */
@@ -664,6 +756,13 @@ export interface components {
             sale_unit: string;
             /** Pack Qty */
             pack_qty: number | null;
+            /**
+             * Fractionable
+             * @default false
+             */
+            fractionable: boolean;
+            /** Min Fraction */
+            min_fraction?: string | null;
             /** Manufacturer Code */
             manufacturer_code?: string | null;
             /** Technical Note */
@@ -674,10 +773,6 @@ export interface components {
             codes: components["schemas"]["CodeOut"][];
             /** Media */
             media: components["schemas"]["MediaOut"][];
-            /** Fractionable */
-            fractionable: boolean;
-            /** Min Fraction */
-            min_fraction: string | null;
             substitute?: components["schemas"]["ProductRef"] | null;
             /**
              * Specs
@@ -1071,6 +1166,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProductDetail"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    quote_cart_quote_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CartQuoteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CartQuote"];
                 };
             };
             /** @description Validation Error */
