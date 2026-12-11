@@ -24,6 +24,7 @@ from app.schemas.catalog import (
     FilterValue,
     ProductCard,
     ProductDetail,
+    SpecOut,
 )
 
 SORTS = {"relevancia", "nome", "menor_preco", "maior_preco"}
@@ -109,10 +110,51 @@ def to_card(product: Product, viewer: Viewer) -> ProductCard:
     return card
 
 
-def to_detail(product: Product, viewer: Viewer) -> ProductDetail:
+def build_specs(defs: list[AttributeDefinition], attributes: dict) -> list[SpecOut]:
+    """Atributos da peça com rótulo e unidade. Chaves sem cadastro vão no fim, com o nome cru."""
+    attributes = attributes or {}
+    known = {d.key for d in defs}
+    specs = [
+        SpecOut(key=d.key, label=d.label, unit=d.unit, value=str(attributes[d.key]))
+        for d in defs
+        if attributes.get(d.key) not in (None, "")
+    ]
+    specs += [
+        SpecOut(key=k, label=k.replace("_", " ").capitalize(), value=str(v))
+        for k, v in attributes.items()
+        if k not in known and v not in (None, "")
+    ]
+    return specs
+
+
+def attribute_defs_by_department(db: Session, department_ids: set[int]) -> dict[int, list]:
+    defs = db.scalars(
+        select(AttributeDefinition)
+        .where(AttributeDefinition.department_id.in_(department_ids))
+        .order_by(AttributeDefinition.position)
+    ).all()
+    out: dict[int, list] = {i: [] for i in department_ids}
+    for d in defs:
+        out[d.department_id].append(d)
+    return out
+
+
+def to_detail(
+    db: Session, product: Product, viewer: Viewer, defs: list | None = None
+) -> ProductDetail:
     detail = ProductDetail.model_validate(product)
     detail.price = price_for(product, viewer)
+    if defs is None:
+        dept_id = product.category.department_id
+        defs = attribute_defs_by_department(db, {dept_id})[dept_id]
+    detail.specs = build_specs(defs, product.attributes)
     return detail
+
+
+def to_details(db: Session, products: list[Product], viewer: Viewer) -> list[ProductDetail]:
+    """Vários produtos (comparador) com uma única consulta de atributos."""
+    defs = attribute_defs_by_department(db, {p.category.department_id for p in products})
+    return [to_detail(db, p, viewer, defs[p.category.department_id]) for p in products]
 
 
 def list_products(

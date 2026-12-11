@@ -70,12 +70,22 @@ class ProductCard(ORM):
     stock: StockOut | None
 
 
+class SpecOut(BaseModel):
+    """Uma especificação técnica já com o nome legível, na ordem do cadastro."""
+
+    key: str
+    label: str
+    unit: str | None = None
+    value: str
+
+
 class ProductDetail(ProductCard):
     codes: list[CodeOut]
     media: list[MediaOut]
     fractionable: bool
     min_fraction: Decimal | None
     substitute: ProductRef | None = None
+    specs: list[SpecOut] = []
 
 
 class Page[T](BaseModel):

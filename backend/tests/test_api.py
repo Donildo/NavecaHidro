@@ -162,3 +162,31 @@ def test_card_has_manufacturer_code_and_technical_note(client, demo_catalog):
     card = client.get("/catalog/products", params={"q": "HID-REG-50-PVC"}).json()["items"][0]
     assert card["manufacturer_code"] == "TIG-270050"
     assert card["technical_note"].startswith("Uso exclusivo para água fria")
+
+
+def test_detail_specs_have_labels_in_registration_order(client, demo_catalog):
+    specs = client.get("/catalog/products/registro-esfera-soldavel-50mm").json()["specs"]
+    assert [s["key"] for s in specs] == [
+        "diametro",
+        "conexao",
+        "pressao_max",
+        "material",
+        "temperatura_max",
+    ]
+    pressao = specs[2]
+    assert pressao == {
+        "key": "pressao_max",
+        "label": "Pressão máxima",
+        "unit": "bar",
+        "value": "16 bar",
+    }
+
+
+def test_compare_returns_specs_for_mixed_departments(client, demo_catalog):
+    ids = [
+        client.get("/catalog/products", params={"q": sku}).json()["items"][0]["id"]
+        for sku in ("HID-REG-50-PVC", "ELE-DISJ-2P20")
+    ]
+    body = client.get("/catalog/compare", params={"ids": f"{ids[0]},{ids[1]}"}).json()
+    assert [p["sku"] for p in body] == ["HID-REG-50-PVC", "ELE-DISJ-2P20"]
+    assert body[1]["specs"][0]["label"] == "Tensão nominal"

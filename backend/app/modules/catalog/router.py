@@ -100,7 +100,7 @@ def product_detail(slug: str, db: DB, viewer: CurrentViewer):
     if product.status == ProductStatus.FORA_LINHA and product.substitute is not None:
         # Fora de linha: redireciona para o substituto
         return RedirectResponse(f"/catalog/products/{product.substitute.slug}", status_code=301)
-    return service.to_detail(product, viewer)
+    return service.to_detail(db, product, viewer)
 
 
 @router.get("/compare", response_model=list[ProductDetail])
@@ -112,4 +112,4 @@ def compare(db: DB, viewer: CurrentViewer, ids: Annotated[str, Query(examples=["
         raise HTTPException(
             422, "ids deve ser uma lista de números separados por vírgula"
         ) from None
-    return [service.to_detail(p, viewer) for p in service.get_many(db, id_list)]
+    return service.to_details(db, service.get_many(db, id_list), viewer)
