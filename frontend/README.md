@@ -1,0 +1,72 @@
+# Naveca · Frontend do Catálogo
+
+Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 · TanStack Query · Zustand.
+Consome a API FastAPI em `../backend`.
+
+## Rodar localmente
+
+Requisitos: Node.js 20+ e o backend no ar (`cd ../backend && make up`).
+
+```bash
+cd frontend
+cp .env.example .env.local   # só na primeira vez
+npm install                  # só na primeira vez
+npm run dev                  # http://localhost:3000
+```
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | servidor de desenvolvimento com recarga automática |
+| `npm run build` / `npm start` | build e servidor de produção |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | checagem de tipos do TypeScript |
+| `npm run gen:api` | **regera os tipos da API** a partir do backend (rode sempre que a API mudar) |
+
+## Como o frontend fala com a API
+
+- **Server Components** usam `publicApi` / `userApi()` de `src/lib/api/server.ts` e chamam o FastAPI direto (`API_URL`).
+- **Client Components** usam `browserApi` de `src/lib/api/browser.ts`, que chama `/api/backend/...`.
+  Essa rota (`src/app/api/backend/[...path]/route.ts`) repassa para o FastAPI e acrescenta o
+  token de login guardado no cookie httpOnly `naveca_token`. O JavaScript da página nunca vê o token.
+- Os tipos (`src/lib/api/schema.d.ts`) são gerados do OpenAPI do backend. Se a API mudar e o
+  frontend não for atualizado, o `npm run typecheck` acusa o erro.
+
+## Design
+
+As cores, fontes, tamanhos de texto, raios e espaçamentos vêm do protótipo
+(`../NavecaHidro/stitch_.../code.html`) e estão em `src/app/globals.css`.
+
+Use as **cores semânticas**, que trocam sozinhas no modo escuro:
+`bg-surface`, `bg-surface-container-low`, `text-on-surface`, `text-on-surface-variant`,
+`bg-primary` + `text-on-primary`, `bg-secondary` + `text-on-secondary`, `border-outline-variant`...
+Sempre combine um fundo com o seu par `on-*`.
+
+Tipografia: `font-headline text-headline-md`, `font-body text-body-md`, `font-label text-label-lg`,
+`font-mono text-mono-sm`. Espaçamentos: `p-gutter-md`, `gap-gutter-sm`, `px-page-margin`.
+Ícones: `<Icon name="search" />` (Material Symbols).
+
+## Atenção: Next.js 16
+
+Esta versão tem mudanças importantes (veja `AGENTS.md`):
+- Com `cacheComponents`, qualquer componente que leia `cookies()`, `searchParams` ou dados sem cache
+  precisa estar dentro de `<Suspense>`.
+- O antigo `middleware.ts` agora se chama `proxy.ts`.
+- A documentação da versão instalada está em `node_modules/next/dist/docs/`.
+
+## Estrutura
+
+```
+src/
+  app/
+    (loja)/            páginas da loja: catálogo (/), carrinho, login, nao-achou
+    api/backend/       proxy para o FastAPI
+    globals.css        tokens do design
+  components/
+    layout/            Header, Footer, busca, tema claro/escuro, providers
+    ui/                componentes básicos (Icon...)
+  lib/
+    api/               clientes e tipos da API
+    stores/cart.ts     carrinho (salvo no navegador)
+    format.ts          R$, quantidades e unidades
+    env.ts             variáveis de ambiente
+```

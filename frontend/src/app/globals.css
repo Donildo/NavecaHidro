@@ -1,0 +1,266 @@
+/* Gerado a partir do protótipo (NavecaHidro/stitch_.../code.html). */
+/* Cores semânticas: use bg-primary, text-on-surface etc. Elas trocam sozinhas no modo escuro. */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --c-primary: #0A3615;
+  --c-on-primary: #FFFFFF;
+  --c-primary-container: #144A22;
+  --c-on-primary-container: #9CE0A4;
+  --c-secondary: #B84400;
+  --c-on-secondary: #FFFFFF;
+  --c-secondary-container: #FF6B1A;
+  --c-on-secondary-container: #4A1800;
+  --c-tertiary: #52172E;
+  --c-on-tertiary: #FFFFFF;
+  --c-tertiary-container: #6E2D44;
+  --c-on-tertiary-container: #ED97B1;
+  --c-error: #BA1A1A;
+  --c-on-error: #FFFFFF;
+  --c-error-container: #FFDAD6;
+  --c-on-error-container: #93000A;
+  --c-background: #F4F6F5;
+  --c-on-background: #131714;
+  --c-surface: #F4F6F5;
+  --c-surface-dim: #D8DFDA;
+  --c-surface-bright: #FFFFFF;
+  --c-surface-container-lowest: #FFFFFF;
+  --c-surface-container-low: #ECF0ED;
+  --c-surface-container: #E4EAE6;
+  --c-surface-container-high: #DCE3DE;
+  --c-surface-container-highest: #D4DCD7;
+  --c-on-surface: #131714;
+  --c-surface-variant: #DCE5DE;
+  --c-on-surface-variant: #3D4740;
+  --c-outline: #6B756E;
+  --c-outline-variant: #D5DDD8;
+  --c-inverse-surface: #232925;
+  --c-inverse-on-surface: #EFF3F0;
+  --c-inverse-primary: #9DD497;
+  color-scheme: light;
+}
+
+.dark {
+  --c-primary: #9DD497;
+  --c-on-primary: #03390C;
+  --c-primary-container: #1B4D1E;
+  --c-on-primary-container: #87BE82;
+  --c-secondary: #FFB595;
+  --c-on-secondary: #571E00;
+  --c-secondary-container: #F2640F;
+  --c-on-secondary-container: #3B1200;
+  --c-tertiary: #FFB1C7;
+  --c-on-tertiary: #571A31;
+  --c-tertiary-container: #6E2D44;
+  --c-on-tertiary-container: #ED97B1;
+  --c-error: #FFB4AB;
+  --c-on-error: #690005;
+  --c-error-container: #93000A;
+  --c-on-error-container: #FFDAD6;
+  --c-background: #111410;
+  --c-on-background: #E1E3DC;
+  --c-surface: #111410;
+  --c-surface-dim: #111410;
+  --c-surface-bright: #373A35;
+  --c-surface-container-lowest: #0C0F0B;
+  --c-surface-container-low: #191C18;
+  --c-surface-container: #1D201C;
+  --c-surface-container-high: #282B26;
+  --c-surface-container-highest: #333631;
+  --c-on-surface: #E1E3DC;
+  --c-surface-variant: #41493F;
+  --c-on-surface-variant: #C1C9BC;
+  --c-outline: #8B9387;
+  --c-outline-variant: #41493F;
+  --c-inverse-surface: #E1E3DC;
+  --c-inverse-on-surface: #2E312D;
+  --c-inverse-primary: #376937;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-primary: var(--c-primary);
+  --color-on-primary: var(--c-on-primary);
+  --color-primary-container: var(--c-primary-container);
+  --color-on-primary-container: var(--c-on-primary-container);
+  --color-secondary: var(--c-secondary);
+  --color-on-secondary: var(--c-on-secondary);
+  --color-secondary-container: var(--c-secondary-container);
+  --color-on-secondary-container: var(--c-on-secondary-container);
+  --color-tertiary: var(--c-tertiary);
+  --color-on-tertiary: var(--c-on-tertiary);
+  --color-tertiary-container: var(--c-tertiary-container);
+  --color-on-tertiary-container: var(--c-on-tertiary-container);
+  --color-error: var(--c-error);
+  --color-on-error: var(--c-on-error);
+  --color-error-container: var(--c-error-container);
+  --color-on-error-container: var(--c-on-error-container);
+  --color-background: var(--c-background);
+  --color-on-background: var(--c-on-background);
+  --color-surface: var(--c-surface);
+  --color-surface-dim: var(--c-surface-dim);
+  --color-surface-bright: var(--c-surface-bright);
+  --color-surface-container-lowest: var(--c-surface-container-lowest);
+  --color-surface-container-low: var(--c-surface-container-low);
+  --color-surface-container: var(--c-surface-container);
+  --color-surface-container-high: var(--c-surface-container-high);
+  --color-surface-container-highest: var(--c-surface-container-highest);
+  --color-on-surface: var(--c-on-surface);
+  --color-surface-variant: var(--c-surface-variant);
+  --color-on-surface-variant: var(--c-on-surface-variant);
+  --color-outline: var(--c-outline);
+  --color-outline-variant: var(--c-outline-variant);
+  --color-inverse-surface: var(--c-inverse-surface);
+  --color-inverse-on-surface: var(--c-inverse-on-surface);
+  --color-inverse-primary: var(--c-inverse-primary);
+}
+
+@theme {
+  /* Status (iguais nos dois temas, como no protótipo) */
+  --color-success: #146C2E;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #D3F2D8;
+  --color-on-success-container: #0B461D;
+  --color-warning: #8C5000;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFE6C7;
+  --color-on-warning-container: #5A3200;
+  --color-info: #005A8D;
+  --color-on-info: #FFFFFF;
+  --color-info-container: #D6EEFF;
+  --color-on-info-container: #00395C;
+
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-headline: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-title: var(--font-inter), "Inter", sans-serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+  --font-label: var(--font-inter), "Inter", sans-serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 42px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 30px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--letter-spacing: -0.15px;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: 16px;
+  --text-headline-sm--line-height: 22px;
+  --text-headline-sm--letter-spacing: 0px;
+  --text-headline-sm--font-weight: 600;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 15px;
+  --text-title-md--line-height: 20px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+  --text-title-sm: 13px;
+  --text-title-sm--line-height: 18px;
+  --text-title-sm--letter-spacing: 0.1px;
+  --text-title-sm--font-weight: 600;
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 22px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-body-sm--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.25px;
+  --text-label-sm--font-weight: 500;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 500;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0px;
+  --text-mono-sm--font-weight: 500;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 24px;
+  --spacing-page-margin: 24px;
+
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* "rounded" sem sufixo = 10px, como no protótipo */
+@utility rounded {
+  border-radius: var(--radius);
+}
+
+@utility duration-state-change {
+  transition-duration: 100ms;
+}
+@utility duration-surface-enter {
+  transition-duration: 200ms;
+}
+@utility duration-surface-exit {
+  transition-duration: 150ms;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+/* Ícones Material Symbols (mesma regra do protótipo) */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400;
+}
+.icon-filled {
+  font-variation-settings: "FILL" 1, "wght" 400;
+}
