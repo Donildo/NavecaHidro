@@ -20,13 +20,16 @@ from app.schemas.catalog import (
 router = APIRouter(prefix="/catalog", tags=["Catálogo (loja)"])
 
 
-def _parse_attrs(request: Request) -> dict[str, str]:
-    """Filtros técnicos chegam como ?attr.diametro=3/4"&attr.tensao=220V"""
-    return {
-        k.removeprefix("attr."): v
-        for k, v in request.query_params.items()
-        if k.startswith("attr.") and v
-    }
+def _parse_attrs(request: Request) -> dict[str, list[str]]:
+    """Filtros técnicos: ?attr.tensao=220V&attr.diametro=1/2"&attr.diametro=3/4"
+
+    Repetir a mesma chave soma valores (1/2" OU 3/4").
+    """
+    attrs: dict[str, list[str]] = {}
+    for k, v in request.query_params.multi_items():
+        if k.startswith("attr.") and v:
+            attrs.setdefault(k.removeprefix("attr."), []).append(v)
+    return attrs
 
 
 @router.get("/departments")

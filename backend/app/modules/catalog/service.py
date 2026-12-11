@@ -33,6 +33,7 @@ def _load_options():
     return (
         joinedload(Product.category).joinedload(Category.department),
         selectinload(Product.prices),
+        selectinload(Product.codes),
         joinedload(Product.stock),
     )
 
@@ -61,6 +62,12 @@ def exact_code_rank(q: str):
     )
 
 
+def name_prefix_rank(q: str):
+    """0 = o nome começa com o termo ("disj" -> "Disjuntor ..."); 1 = o resto."""
+    nq = normalize_search(q)
+    return case((Product.search_text.like(f"{_escape_like(nq)}%", escape="\\"), 0), else_=1)
+
+
 def apply_text_search(stmt: Select, q: str) -> Select:
     """Cada palavra digitada precisa aparecer no texto de busca (nome, códigos, atributos)."""
     for token in normalize_search(q).split():
@@ -74,7 +81,7 @@ def _base_filters(
     q: str | None,
     department: str | None,
     category: str | None,
-    attrs: dict[str, str],
+    attrs: dict[str, list[str]],
     in_stock: bool,
 ) -> Select:
     stmt = stmt.join(Product.category).join(Category.department)
@@ -83,8 +90,10 @@ def _base_filters(
         stmt = stmt.where(Department.slug == department)
     if category:
         stmt = stmt.where(Category.slug == category)
-    for key, value in attrs.items():
-        stmt = stmt.where(Product.attributes[key].astext == value)
+    # Valores do mesmo atributo somam (OU); atributos diferentes restringem (E).
+    for key, values in attrs.items():
+        if values:
+            stmt = stmt.where(Product.attributes[key].astext.in_(values))
     if in_stock:
         stmt = stmt.join(Product.stock).where(
             Stock.status.in_([StockStatus.DISPONIVEL, StockStatus.BAIXO])
@@ -113,7 +122,7 @@ def list_products(
     q: str | None = None,
     department: str | None = None,
     category: str | None = None,
-    attrs: dict[str, str] | None = None,
+    attrs: dict[str, list[str]] | None = None,
     in_stock: bool = False,
     sort: str = "relevancia",
     page: int = 1,
@@ -137,6 +146,7 @@ def list_products(
     elif sort == "relevancia" and q:
         stmt = stmt.order_by(
             exact_code_rank(q),
+            name_prefix_rank(q),
             func.similarity(Product.search_text, normalize_search(q)).desc(),
             Product.name,
         )
@@ -258,8 +268,7 @@ def suggest(db: Session, q: str, limit: int = 8) -> list[Product]:
         )
         .options(selectinload(Product.codes))
         .order_by(
-            # nome começando com o termo vem primeiro ("disj" -> "Disjuntor ...")
-            case((Product.search_text.like(f"{_escape_like(nq)}%", escape="\\"), 0), else_=1),
+            name_prefix_rank(q),
             func.similarity(Product.search_text, nq).desc(),
         )
         .limit(limit)

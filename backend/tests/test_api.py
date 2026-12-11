@@ -138,3 +138,27 @@ def test_pending_registrations(client, demo_catalog, admin_headers):
     ).json()
     first = body["items"][0]
     assert first["completeness_score"] < 100 and first["missing"]
+
+
+def test_listing_puts_name_prefix_first(client, demo_catalog):
+    items = client.get("/catalog/products", params={"q": "disjuntor"}).json()["items"]
+    assert items[0]["sku"] == "ELE-DISJ-2P20"
+
+
+def test_same_attribute_multiple_values_is_or(client, demo_catalog):
+    r = client.get(
+        "/catalog/products",
+        params=[("attr.diametro", '3/4" (DN20)'), ("attr.diametro", '1/2" (DN12)')],
+    )
+    assert {p["sku"] for p in r.json()["items"]} == {"HID-TE-34-LAT", "HID-MNG-R2-12"}
+
+
+def test_different_attributes_are_and(client, demo_catalog):
+    r = client.get("/catalog/products", params={"attr.tensao": "400V", "attr.grau_ip": "IP65"})
+    assert [p["sku"] for p in r.json()["items"]] == ["ELE-QDC-18-IP65"]
+
+
+def test_card_has_manufacturer_code_and_technical_note(client, demo_catalog):
+    card = client.get("/catalog/products", params={"q": "HID-REG-50-PVC"}).json()["items"][0]
+    assert card["manufacturer_code"] == "TIG-270050"
+    assert card["technical_note"].startswith("Uso exclusivo para água fria")

@@ -142,6 +142,10 @@ class Product(TimestampMixin, Base):
         back_populates="product", cascade="all, delete-orphan"
     )
 
+    @property
+    def manufacturer_code(self) -> str | None:
+        return next((c.value for c in self.codes if c.type == CodeType.FABRICANTE), None)
+
     def price_for(self, tier: str) -> Decimal | None:
         return next((p.value for p in self.prices if p.tier == tier), None)
 
