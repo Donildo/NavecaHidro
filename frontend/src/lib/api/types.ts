@@ -11,3 +11,4 @@ export type FilterGroup = S["FilterGroup"];
 export type DepartmentCount = S["DepartmentCount"];
 export type SuggestItem = S["SuggestItem"];
 export type UserOut = S["UserOut"];
+export type SpecOut = S["SpecOut"];

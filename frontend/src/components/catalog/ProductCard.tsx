@@ -2,15 +2,12 @@ import Link from "next/link";
 
 import { Icon } from "@/components/ui/Icon";
 import type { ProductCard as Product } from "@/lib/api/types";
+import { deptIcon, deptTextClass } from "@/lib/departments";
 import { formatBRL, formatQty, unitLabel } from "@/lib/format";
+import { CompareToggle } from "@/components/product/CompareToggle";
 
 import { AddToCartButton } from "./AddToCartButton";
 import { StockBadge } from "./StockBadge";
-
-const DEPT_ICON: Record<string, string> = {
-  hidraulica: "plumbing",
-  eletrica: "electrical_services",
-};
 
 function stockNote(p: Product): string | null {
   const s = p.stock;
@@ -60,7 +57,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="flex flex-col gap-gutter-sm">
         <div className="flex items-start justify-between gap-gutter-sm">
           <span
-            className={`truncate font-label text-label-sm ${dept.slug === "eletrica" ? "text-secondary" : "text-primary"}`}
+            className={`truncate font-label text-label-sm ${deptTextClass(dept.slug)}`}
           >
             {dept.name} · {product.category.name}
           </span>
@@ -73,7 +70,7 @@ export function ProductCard({ product }: { product: Product }) {
           aria-hidden="true"
           className="flex h-36 items-center justify-center rounded border border-outline-variant bg-surface-bright text-on-surface-variant"
         >
-          <Icon name={DEPT_ICON[dept.slug] ?? "inventory_2"} className="text-[40px]" />
+          <Icon name={deptIcon(dept.slug)} className="text-[40px]" />
         </Link>
 
         <div className="flex flex-col gap-0.5">
@@ -106,7 +103,8 @@ export function ProductCard({ product }: { product: Product }) {
             {product.pack_qty ? ` · Emb. ${product.pack_qty} ${unit}` : ""}
           </span>
         </div>
-        <div className="flex justify-end">
+        <div className="flex items-center justify-between gap-gutter-sm">
+          <CompareToggle item={{ id: product.id, slug: product.slug, name: product.name }} />
           <AddToCartButton
             item={{ sku: product.sku, slug: product.slug, name: product.name, unit: product.sale_unit }}
           />

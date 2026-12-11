@@ -679,6 +679,11 @@ export interface components {
             /** Min Fraction */
             min_fraction: string | null;
             substitute?: components["schemas"]["ProductRef"] | null;
+            /**
+             * Specs
+             * @default []
+             */
+            specs: components["schemas"]["SpecOut"][];
         };
         /** ProductRef */
         ProductRef: {
@@ -746,6 +751,20 @@ export interface components {
             top_terms: components["schemas"]["TermCount"][];
             /** No Results */
             no_results: components["schemas"]["TermCount"][];
+        };
+        /**
+         * SpecOut
+         * @description Uma especificação técnica já com o nome legível, na ordem do cadastro.
+         */
+        SpecOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Unit */
+            unit?: string | null;
+            /** Value */
+            value: string;
         };
         /** StockOut */
         StockOut: {

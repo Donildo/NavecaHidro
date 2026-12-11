@@ -1,6 +1,7 @@
 import "server-only";
 
 import createClient from "openapi-fetch";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 
 import { API_URL, TOKEN_COOKIE } from "@/lib/env";
@@ -18,6 +19,10 @@ export const publicApi = createClient<paths>({ baseUrl: API_URL });
  */
 export async function userApi() {
   const token = (await cookies()).get(TOKEN_COOKIE)?.value;
+  // Com partialPrefetching, cookies() pode resolver já no prerender de prefetch; o fetch
+  // sem cache que vem depois lê o relógio. io() marca o ponto a partir do qual tudo é
+  // só da requisição real (senão o Next acusa "Date.now() while prerendering").
+  await io();
   return createClient<paths>({
     baseUrl: API_URL,
     headers: token ? { Authorization: `Bearer ${token}` } : {},

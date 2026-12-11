@@ -5,7 +5,9 @@ import type { FiltersOut } from "@/lib/api/types";
 import { type CatalogQuery, catalogHref, toggleAttr } from "@/lib/catalog-query";
 
 /** Chips com o que está filtrado; cada um tem um "x" que remove só aquele filtro. */
-export function ActiveFilters({ query, filters }: { query: CatalogQuery; filters: FiltersOut }) {
+type Props = { query: CatalogQuery; filters: FiltersOut; categoryName?: string };
+
+export function ActiveFilters({ query, filters, categoryName }: Props) {
   const chips: { label: string; href: string }[] = [];
 
   if (query.q) chips.push({ label: `“${query.q}”`, href: catalogHref(query, { q: "" }) });
@@ -13,7 +15,13 @@ export function ActiveFilters({ query, filters }: { query: CatalogQuery; filters
     const name = filters.departments.find((d) => d.slug === query.department)?.name;
     chips.push({
       label: name ?? query.department,
-      href: catalogHref(query, { department: "", attrs: {} }),
+      href: catalogHref(query, { department: "", category: "", attrs: {} }),
+    });
+  }
+  if (query.category) {
+    chips.push({
+      label: categoryName ?? query.category.replaceAll("-", " "),
+      href: catalogHref(query, { category: "" }),
     });
   }
   for (const [key, values] of Object.entries(query.attrs)) {

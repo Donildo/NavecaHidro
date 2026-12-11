@@ -77,7 +77,11 @@ async function Catalog({ searchParams }: { searchParams: PageProps<"/">["searchP
             <SortSelect query={query} />
           </div>
 
-          <ActiveFilters query={query} filters={filters.data} />
+          <ActiveFilters
+            query={query}
+            filters={filters.data}
+            categoryName={items.find((p) => p.category.slug === query.category)?.category.name}
+          />
 
           {items.length ? (
             <ul className="grid grid-cols-1 items-stretch gap-gutter-md md:grid-cols-2 xl:grid-cols-3">

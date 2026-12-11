@@ -1,5 +1,8 @@
+import { Suspense } from "react";
+
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { CompareBar } from "@/components/product/CompareBar";
 
 export default function LojaLayout({ children }: LayoutProps<"/">) {
   return (
@@ -15,6 +18,10 @@ export default function LojaLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <Footer />
+      {/* usePathname é dado de URL: fica em Suspense para não travar o prerender. */}
+      <Suspense fallback={null}>
+        <CompareBar />
+      </Suspense>
     </>
   );
 }
