@@ -1,0 +1,27 @@
+# Sobe tudo com um comando, a partir da raiz do projeto:
+#   docker compose up -d --build
+#   docker compose exec api python -m app.cli seed --demo   # só na primeira vez (dados de exemplo)
+# Loja em http://localhost:3000 · API em http://localhost:8000/docs
+#
+# O backend continua podendo subir sozinho (cd backend && docker compose up -d):
+# os dois arquivos usam o mesmo nome de projeto, então banco e volumes são os mesmos.
+name: naveca
+
+include:
+  - backend/docker-compose.yml
+
+services:
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-5511999999999}
+    environment:
+      API_URL: http://api:8000
+      # Local é http. Em produção, atrás de HTTPS, troque para "true" (ou apague a linha).
+      COOKIE_SECURE: "false"
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_started
