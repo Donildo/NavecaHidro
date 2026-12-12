@@ -144,7 +144,7 @@ export function CompareTable({ products, pinnedId, syncUrl = false }: Props) {
         </label>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-outline-variant">
+      <div className="relative overflow-x-auto rounded-lg border border-outline-variant">
         <table className="w-full min-w-[640px] border-collapse text-left">
           <caption className="sr-only">
             Comparação de {products.length} peças. Linhas destacadas têm valores

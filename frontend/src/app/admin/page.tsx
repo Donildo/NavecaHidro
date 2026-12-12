@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { ComingSoon } from "@/components/layout/ComingSoon";
+import { ProductsView } from "@/components/admin/ProductsView";
 
-export const metadata: Metadata = { title: "Início" };
+export const metadata: Metadata = { title: "Peças e produtos" };
 
-export default function AdminHome() {
-  return <ComingSoon title="Painel administrativo" phase="fase F5" />;
+export default function AdminProdutos({ searchParams }: PageProps<"/admin">) {
+  return <ProductsView searchParams={searchParams} pendingOnly={false} />;
 }

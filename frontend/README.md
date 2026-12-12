@@ -46,6 +46,16 @@ Usuários de desenvolvimento (criados pelo `make seed` do backend): `admin@navec
 `admin123`, `vendedor@naveca.local` / `vendedor123`, `revenda@naveca.local` / `revenda123`,
 `cliente@naveca.local` / `cliente123`.
 
+## Painel administrativo (/admin)
+
+- **Peças e produtos** e **Pendências**: lista com busca, departamento e situação (filtros na URL),
+  nota do cadastro e o que falta em cada peça. "Baixar em planilha" exporta o que está filtrado;
+  a planilha pode ser editada e reimportada.
+- **Importação**: arraste a planilha (.xlsx ou .csv) → prévia com o que será inserido, atualizado,
+  ignorado ou tem erro → "Gravar no catálogo". Nada é gravado antes de confirmar. A página do lote
+  se atualiza sozinha enquanto grava. Planilha repetida pede confirmação.
+- **Relatórios de busca**: mais buscados e buscas sem resultado em 7, 30 ou 90 dias.
+
 ## Design
 
 As cores, fontes, tamanhos de texto, raios e espaçamentos vêm do protótipo
@@ -74,7 +84,7 @@ Esta versão tem mudanças importantes (veja `AGENTS.md`):
 src/
   proxy.ts             protege /admin e limpa login vencido
   app/
-    admin/             painel (só administrador; telas na F5)
+    admin/             painel (só administrador): peças, pendências, importacao/ (envio, histórico, [id] prévia do lote), relatorios
     (loja)/            páginas da loja: catálogo (/), produto/[slug], comparar, carrinho, login, nao-achou
     api/backend/       proxy para o FastAPI
     globals.css        tokens do design
@@ -83,11 +93,15 @@ src/
     catalog/           card, filtros, ordenação, paginação
     product/           ficha técnica e comparador
     cart/              gaveta, página do carrinho, quantidade, envio pelo WhatsApp
+    admin/             menu, números do painel, tabela de peças, envio de planilha, gravação do lote
+    account/           login, menu da conta, seletor de preço
     ui/                componentes básicos (Icon...)
   lib/
     api/               clientes e tipos da API
     auth.ts            sessão (usuário logado, perfil, seletor de preço)
     auth-actions.ts    login, sair e seletor de preço (Server Actions)
+    admin.ts           dados do painel no servidor (resumo, paginação)
+    admin-labels.ts    nomes em português de situação, status do lote e ação
     stores/cart.ts     carrinho e opções do pedido (salvos no navegador; preço sempre relido da API)
     stores/compare.ts  peças marcadas para comparar
     whatsapp.ts        texto do pedido enviado ao WhatsApp da loja

@@ -16,6 +16,8 @@ export interface paths {
         /**
          * Login
          * @description Login com e-mail (campo `username`) e senha. Devolve um JWT.
+         *
+         *     Depois de várias senhas erradas seguidas, o e-mail fica bloqueado por alguns minutos (429).
          */
         post: operations["login_auth_login_post"];
         delete?: never;
@@ -175,8 +177,53 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Admin Products */
+        /**
+         * Admin Products
+         * @description Todas as peças (inclusive inativas e fora de linha), pendências primeiro.
+         */
         get: operations["admin_products_admin_products_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Summary
+         * @description Indicadores do topo do painel.
+         */
+        get: operations["summary_admin_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/products/export.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export Products
+         * @description Catálogo em planilha, no mesmo formato da importação.
+         *
+         *     Dá para abrir no Excel, corrigir preço ou estoque e importar de volta.
+         */
+        get: operations["export_products_admin_products_export_csv_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -408,18 +455,69 @@ export interface components {
             id: number;
             /** Sku */
             sku: string;
+            /** Slug */
+            slug: string;
             /** Name */
             name: string;
+            /** Brand */
+            brand: string | null;
             /** Status */
             status: string;
             /** Department */
             department: string;
+            /** Department Slug */
+            department_slug: string;
             /** Category */
             category: string;
+            /** Manufacturer Code */
+            manufacturer_code: string | null;
+            /** Ean */
+            ean: string | null;
+            /** Equivalents */
+            equivalents: number;
+            /** Attributes Summary */
+            attributes_summary: string;
+            /** Sale Unit */
+            sale_unit: string;
+            /** Pack Qty */
+            pack_qty: number | null;
+            /** Fractionable */
+            fractionable: boolean;
+            /** Min Fraction */
+            min_fraction: string | null;
+            stock: components["schemas"]["StockOut"] | null;
+            /** Price Publico */
+            price_publico: string | null;
+            /** Price Cnpj */
+            price_cnpj: string | null;
+            /** Substitute Sku */
+            substitute_sku: string | null;
+            /** Has Photo */
+            has_photo: boolean;
             /** Completeness Score */
             completeness_score: number;
             /** Missing */
             missing: string[];
+        };
+        /** AdminSummary */
+        AdminSummary: {
+            /** Total */
+            total: number;
+            /** Active */
+            active: number;
+            /** Active By Department */
+            active_by_department: components["schemas"]["DepartmentCount"][];
+            /** Pending */
+            pending: number;
+            /** Discontinued */
+            discontinued: number;
+            /** Discontinued With Substitute */
+            discontinued_with_substitute: number;
+            /** No Result Searches */
+            no_result_searches: number;
+            /** Top No Result Term */
+            top_no_result_term: string | null;
+            last_batch: components["schemas"]["BatchOut"] | null;
         };
         /** BatchOut */
         BatchOut: {
@@ -452,6 +550,8 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** User Name */
+            user_name?: string | null;
         };
         /** Body_login_auth_login_post */
         Body_login_auth_login_post: {
@@ -842,6 +942,8 @@ export interface components {
             days: number;
             /** Total Searches */
             total_searches: number;
+            /** No Results Total */
+            no_results_total: number;
             /** Top Terms */
             top_terms: components["schemas"]["TermCount"][];
             /** No Results */
@@ -904,10 +1006,7 @@ export interface components {
         UserOut: {
             /** Id */
             id: number;
-            /**
-             * Email
-             * Format: email
-             */
+            /** Email */
             email: string;
             /** Name */
             name: string;
@@ -1027,7 +1126,9 @@ export interface operations {
                 page?: number;
                 page_size?: number;
             };
-            header?: never;
+            header?: {
+                "X-Price-View"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -1120,7 +1221,9 @@ export interface operations {
     product_detail_catalog_products__slug__get: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "X-Price-View"?: string | null;
+            };
             path: {
                 slug: string;
             };
@@ -1153,7 +1256,9 @@ export interface operations {
             query: {
                 ids: string;
             };
-            header?: never;
+            header?: {
+                "X-Price-View"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -1182,7 +1287,9 @@ export interface operations {
     quote_cart_quote_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "X-Price-View"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -1217,6 +1324,7 @@ export interface operations {
             query?: {
                 q?: string | null;
                 status?: string | null;
+                department?: string | null;
                 /** @description Só cadastros incompletos (RF23) */
                 only_pending?: boolean;
                 page?: number;
@@ -1235,6 +1343,60 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Page_AdminProductRow_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    summary_admin_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminSummary"];
+                };
+            };
+        };
+    };
+    export_products_admin_products_export_csv_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                status?: string | null;
+                department?: string | null;
+                only_pending?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
