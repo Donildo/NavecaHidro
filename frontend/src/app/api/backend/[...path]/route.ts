@@ -7,12 +7,37 @@
  */
 import type { NextRequest } from "next/server";
 
-import { API_URL, TOKEN_COOKIE } from "@/lib/env";
+import { API_URL, PRICE_VIEW_COOKIE, TOKEN_COOKIE } from "@/lib/env";
 
 const FORWARD_REQUEST_HEADERS = ["accept", "content-type", "accept-language"];
-const FORWARD_RESPONSE_HEADERS = ["content-type", "content-disposition", "cache-control"];
+const FORWARD_RESPONSE_HEADERS = [
+  "content-type",
+  "content-disposition",
+  "cache-control",
+];
 
-async function forward(request: NextRequest, ctx: RouteContext<"/api/backend/[...path]">) {
+function safeHost(url: string): string | null {
+  try {
+    return new URL(url).host;
+  } catch {
+    return null;
+  }
+}
+
+async function forward(
+  request: NextRequest,
+  ctx: RouteContext<"/api/backend/[...path]">,
+) {
+  const hasBody = !["GET", "HEAD"].includes(request.method);
+  // Defesa contra CSRF: escrita só a partir da própria loja (além do cookie SameSite=Lax).
+  // Compara só o host (atrás de um proxy HTTPS o protocolo visto aqui pode ser http).
+  const origin = request.headers.get("origin");
+  const host =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  if (hasBody && origin && host && safeHost(origin) !== host) {
+    return Response.json({ detail: "Origem não permitida." }, { status: 403 });
+  }
+
   const { path } = await ctx.params;
   const target = `${API_URL}/${path.map(encodeURIComponent).join("/")}${request.nextUrl.search}`;
 
@@ -23,8 +48,10 @@ async function forward(request: NextRequest, ctx: RouteContext<"/api/backend/[..
   }
   const token = request.cookies.get(TOKEN_COOKIE)?.value;
   if (token) headers.set("authorization", `Bearer ${token}`);
+  if (request.cookies.get(PRICE_VIEW_COOKIE)?.value === "publico") {
+    headers.set("x-price-view", "publico");
+  }
 
-  const hasBody = !["GET", "HEAD"].includes(request.method);
   let upstream: Response;
   try {
     upstream = await fetch(target, {
@@ -37,7 +64,10 @@ async function forward(request: NextRequest, ctx: RouteContext<"/api/backend/[..
       ...(hasBody ? { duplex: "half" } : {}),
     } as RequestInit);
   } catch {
-    return Response.json({ detail: "Não foi possível falar com o servidor da API." }, { status: 502 });
+    return Response.json(
+      { detail: "Não foi possível falar com o servidor da API." },
+      { status: 502 },
+    );
   }
 
   const responseHeaders = new Headers();
@@ -52,7 +82,10 @@ async function forward(request: NextRequest, ctx: RouteContext<"/api/backend/[..
     responseHeaders.set("location", `/api/backend${url.pathname}${url.search}`);
   }
 
-  return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
+  return new Response(upstream.body, {
+    status: upstream.status,
+    headers: responseHeaders,
+  });
 }
 
 export const GET = forward;

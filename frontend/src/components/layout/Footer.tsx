@@ -4,7 +4,7 @@ import { formatPhone } from "@/lib/phone";
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-lg">
+    <footer className="mt-auto border-t border-outline-variant bg-surface-container-lowest px-gutter-lg pb-20 pt-gutter-lg">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-gutter-md font-body text-body-sm text-on-surface-variant">
         <p>Naveca Elétrica e Hidráulica · Catálogo online</p>
         {WHATSAPP_NUMBER && (

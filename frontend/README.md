@@ -31,6 +31,21 @@ npm run dev                  # http://localhost:3000
 - Os tipos (`src/lib/api/schema.d.ts`) são gerados do OpenAPI do backend. Se a API mudar e o
   frontend não for atualizado, o `npm run typecheck` acusa o erro.
 
+## Login e perfis
+
+- O login é uma Server Action (`src/lib/auth-actions.ts`): chama o FastAPI e guarda o JWT no
+  cookie httpOnly `naveca_token` (SameSite=Lax; só HTTPS em produção, veja `COOKIE_SECURE`).
+- `getSession()` (`src/lib/auth.ts`) confirma o usuário no backend (`/auth/me`) a cada requisição.
+- O seletor "Público / CNPJ" do cabeçalho grava o cookie `naveca_price_view`; o servidor e o proxy
+  mandam `X-Price-View` para a API, que decide o preço.
+- `src/proxy.ts` manda para o login quem abre `/admin` sem sessão e apaga cookies vencidos.
+  Quem não é administrador vê "Acesso restrito" (o papel é confirmado no backend).
+- A rota `/api/backend` recusa escrita vinda de outro site (checagem de origem).
+
+Usuários de desenvolvimento (criados pelo `make seed` do backend): `admin@naveca.local` /
+`admin123`, `vendedor@naveca.local` / `vendedor123`, `revenda@naveca.local` / `revenda123`,
+`cliente@naveca.local` / `cliente123`.
+
 ## Design
 
 As cores, fontes, tamanhos de texto, raios e espaçamentos vêm do protótipo
@@ -57,7 +72,9 @@ Esta versão tem mudanças importantes (veja `AGENTS.md`):
 
 ```
 src/
+  proxy.ts             protege /admin e limpa login vencido
   app/
+    admin/             painel (só administrador; telas na F5)
     (loja)/            páginas da loja: catálogo (/), produto/[slug], comparar, carrinho, login, nao-achou
     api/backend/       proxy para o FastAPI
     globals.css        tokens do design
@@ -69,6 +86,8 @@ src/
     ui/                componentes básicos (Icon...)
   lib/
     api/               clientes e tipos da API
+    auth.ts            sessão (usuário logado, perfil, seletor de preço)
+    auth-actions.ts    login, sair e seletor de preço (Server Actions)
     stores/cart.ts     carrinho e opções do pedido (salvos no navegador; preço sempre relido da API)
     stores/compare.ts  peças marcadas para comparar
     whatsapp.ts        texto do pedido enviado ao WhatsApp da loja

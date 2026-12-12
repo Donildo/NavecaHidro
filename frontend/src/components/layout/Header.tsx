@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import {
+  AccountArea,
+  AccountAreaFallback,
+} from "@/components/account/AccountArea";
 import { Icon } from "@/components/ui/Icon";
 
 import { CartButton } from "./CartButton";
@@ -15,7 +19,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-md">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-gutter-md">
-        <Link href="/" className="flex shrink-0 items-center gap-gutter-sm" aria-label="Naveca, página inicial">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-gutter-sm"
+          aria-label="Naveca, página inicial"
+        >
           <Image
             src="/logo-naveca.png"
             alt=""
@@ -25,7 +33,9 @@ export function Header() {
             priority
           />
           <span className="flex flex-col">
-            <span className="font-headline text-title-lg leading-tight text-primary">Naveca</span>
+            <span className="font-headline text-title-lg leading-tight text-primary">
+              Naveca
+            </span>
             <span className="font-label text-label-sm text-on-surface-variant">
               Elétrica e Hidráulica
             </span>
@@ -38,15 +48,17 @@ export function Header() {
           </Suspense>
         </div>
 
-        <nav aria-label="Ações" className="flex flex-wrap items-center gap-gutter-sm">
+        <nav
+          aria-label="Ações"
+          className="flex flex-wrap items-center gap-gutter-sm"
+        >
           <Link href="/nao-achou" className={secondaryButton}>
             <Icon name="help_outline" className="text-[18px]" />
             Não achou?
           </Link>
-          <Link href="/login" className={secondaryButton}>
-            <Icon name="person" className="text-[18px]" />
-            Entrar
-          </Link>
+          <Suspense fallback={<AccountAreaFallback />}>
+            <AccountArea />
+          </Suspense>
           <ThemeToggle />
           <CartButton />
         </nav>
