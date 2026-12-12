@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     jwt_secret: str = DEV_SECRET
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 480
+    # Erros de senha seguidos por e-mail antes de bloquear o login por um tempo
+    login_max_failures: int = 5
+    login_block_minutes: int = 15
 
     public_prices_visible: bool = True
     tasks_eager: bool = False

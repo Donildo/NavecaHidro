@@ -87,10 +87,19 @@ Os campos aceitos estão em `GET /admin/imports/fields`.
 | `GET /catalog/suggest?q=` | autocompletar da busca |
 | `GET /catalog/compare?ids=1,2,3` | comparador lado a lado (RF21) |
 | `POST /cart/quote` | preço, estoque, subtotais e avisos do carrinho para o perfil de quem está vendo (não grava nada) |
-| `POST /auth/login` · `GET /auth/me` | login JWT |
+| `POST /auth/login` · `GET /auth/me` | login JWT. Depois de 5 senhas erradas seguidas o e-mail fica bloqueado por 15 min (429) |
 | `GET /admin/products?only_pending=true` | pendências de cadastro (RF23) |
 | `GET /admin/reports/searches` | mais buscados e buscas sem resultado (RF24) |
 | `/admin/imports/*` · `/admin/import-profiles/*` | importação em massa (RF12) |
+
+### Preço por perfil
+
+- Visitante: preço público (ou nenhum, com `PUBLIC_PRICES_VISIBLE=false`).
+- Revenda CNPJ aprovada, vendedor e administrador: preço público e CNPJ.
+- O header `X-Price-View: publico` faz quem vê CNPJ receber só o público (seletor do site,
+  vendedor no balcão). Ele nunca dá acesso ao preço CNPJ a quem não tem.
+- Token vencido ou inválido vale como visitante nas rotas públicas; as rotas que exigem login
+  respondem 401.
 
 ## Desenvolvimento
 

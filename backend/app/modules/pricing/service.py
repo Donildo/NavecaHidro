@@ -22,13 +22,21 @@ class Viewer:
         return self.tier == PriceTier.CNPJ
 
 
-def viewer_for(user: User | None) -> Viewer:
+def viewer_for(user: User | None, price_view: str | None = None) -> Viewer:
+    """Faixa de preço de quem está vendo.
+
+    price_view="publico" só rebaixa (CNPJ -> público); nunca dá acesso ao preço CNPJ.
+    """
     if user is None:
         tier = PriceTier.PUBLICO if get_settings().public_prices_visible else None
         return Viewer(user=None, tier=tier)
     if user.role in (Role.ADMIN, Role.SELLER):
-        return Viewer(user=user, tier=PriceTier.CNPJ)
-    return Viewer(user=user, tier=user.price_tier)
+        tier = PriceTier.CNPJ
+    else:
+        tier = user.price_tier
+    if price_view == PriceTier.PUBLICO:
+        tier = PriceTier.PUBLICO
+    return Viewer(user=user, tier=tier)
 
 
 def price_for(product: Product, viewer: Viewer) -> PriceOut | None:

@@ -21,6 +21,7 @@ from app.core.config import get_settings  # noqa: E402
 from app.core.db import SessionLocal, engine  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import Base  # noqa: E402
+from app.modules.auth import limiter  # noqa: E402
 from app.modules.imports.pipeline import analyze_file, commit_batch  # noqa: E402
 from app.seed import link_demo_substitutes, seed_base  # noqa: E402
 
@@ -48,6 +49,7 @@ def _clean_db():
         conn.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
     with SessionLocal() as db:
         seed_base(db)
+    limiter.reset()
     yield
 
 

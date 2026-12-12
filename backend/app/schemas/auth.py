@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, ConfigDict
 
 
 class TokenOut(BaseModel):
@@ -10,7 +10,7 @@ class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
-    email: EmailStr
+    email: str  # só saída: o formato já foi validado no cadastro
     name: str
     role: str
     price_tier: str
