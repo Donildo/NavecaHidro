@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEV_SECRET = "dev-somente-local-troque-este-segredo-em-producao"
@@ -25,9 +26,23 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000"
     whatsapp_number: str = "5511999999999"
 
+    # Senha dos usuários de teste (admin@naveca.local etc.). Obrigatória em produção:
+    # sem ela, os usuários de teste não são criados com as senhas conhecidas de desenvolvimento.
+    demo_users_password: str | None = None
+
     max_upload_mb: int = 20
     # Saldo igual ou abaixo deste valor aparece como "Baixo estoque"
     low_stock_threshold: int = 15
+
+    @field_validator("database_url")
+    @classmethod
+    def _psycopg_driver(cls, v: str) -> str:
+        """Render, Heroku e afins entregam postgres:// ou postgresql://; o SQLAlchemy
+        precisa saber que o driver é o psycopg 3."""
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v[len(prefix) :]
+        return v
 
     def check_production(self) -> None:
         if self.app_env == "prod" and self.jwt_secret == DEV_SECRET:

@@ -5,6 +5,7 @@ from decimal import Decimal
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.core.security import hash_password
 from app.models import AttributeDefinition, Department, Product, ProductStatus, Role, User
 
@@ -72,7 +73,15 @@ def seed_base(db: Session, with_dev_users: bool = True) -> None:
                 )
 
     if with_dev_users:
-        for email, name, pwd, role, tier, disc in DEV_USERS:
+        settings = get_settings()
+        shared = settings.demo_users_password
+        if settings.app_env == "prod" and not shared:
+            raise RuntimeError(
+                "Defina DEMO_USERS_PASSWORD: em produção os usuários de teste "
+                "não podem usar as senhas de desenvolvimento"
+            )
+        for email, name, dev_pwd, role, tier, disc in DEV_USERS:
+            pwd = shared or dev_pwd
             if db.scalar(select(User).where(User.email == email)) is None:
                 db.add(
                     User(

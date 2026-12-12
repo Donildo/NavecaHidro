@@ -2,6 +2,7 @@
 
 python -m app.cli seed                         # departamentos, atributos e usuários de dev
 python -m app.cli seed --demo                  # + produtos de exemplo do protótipo
+python -m app.cli seed --demo --se-vazio       # produtos de exemplo só se o catálogo estiver vazio
 python -m app.cli importar planilha.xlsx --dry-run
 python -m app.cli importar planilha.xlsx --perfil padrao --aba "Produtos"
 python -m app.cli criar-admin --email voce@loja.com --nome "Seu Nome" --senha "..."
@@ -15,7 +16,7 @@ from sqlalchemy import select
 
 from app.core.db import SessionLocal
 from app.core.security import hash_password
-from app.models import BatchStatus, ImportBatch, ImportRow, Role, RowAction, User
+from app.models import BatchStatus, ImportBatch, ImportRow, Product, Role, RowAction, User
 from app.modules.imports.pipeline import analyze_file, commit_batch
 from app.seed import link_demo_substitutes, seed_base
 
@@ -52,6 +53,9 @@ def cmd_seed(args) -> int:
     with SessionLocal() as db:
         seed_base(db)
         print("Departamentos, atributos e usuários de desenvolvimento criados.")
+        if args.demo and args.se_vazio and db.scalar(select(Product.id).limit(1)):
+            print("Catálogo já tem peças: exemplos não reimportados.")
+            return 0
         if args.demo:
             batch = analyze_file(db, DEMO_FILE, profile_name="padrao")
             if batch.status != BatchStatus.VALIDATED:
@@ -112,6 +116,11 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("seed", help="cria dados iniciais")
     p.add_argument("--demo", action="store_true", help="importa também os produtos de exemplo")
+    p.add_argument(
+        "--se-vazio",
+        action="store_true",
+        help="com --demo: só importa os exemplos se o catálogo estiver vazio",
+    )
     p.set_defaults(func=cmd_seed)
 
     p = sub.add_parser("importar", help="importa uma planilha de produtos")

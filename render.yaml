@@ -1,0 +1,47 @@
+# Backend no Render (plano gratuito), para testes com o cliente.
+# No painel do Render: New > Blueprint > escolha este repositório. Ele lê este arquivo.
+#
+# Limites do plano gratuito:
+# - a API "dorme" depois de 15 min sem uso; a primeira visita depois disso leva ~1 min;
+# - o banco gratuito expira 30 dias depois de criado (dá para passar para um plano pago antes);
+# - sem worker: a importação de planilhas roda dentro da própria API (TASKS_EAGER=true).
+
+services:
+  - type: web
+    name: naveca-api
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    dockerCommand: ./scripts/start.sh
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: DATABASE_URL
+        fromDatabase:
+          name: naveca-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TASKS_EAGER
+        value: "true"
+      # Senha dos usuários de teste (admin, vendedor, revenda e cliente @naveca.local).
+      # O Render pede para você digitar na criação.
+      - key: DEMO_USERS_PASSWORD
+        sync: false
+
+databases:
+  - name: naveca-db
+    plan: free
+    region: virginia
+    postgresMajorVersion: "16"
+    databaseName: naveca
+    user: naveca
+    # Só a API (rede interna do Render) acessa o banco.
+    ipAllowList: []
