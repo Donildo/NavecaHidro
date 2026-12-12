@@ -88,8 +88,10 @@ Os campos aceitos estão em `GET /admin/imports/fields`.
 | `GET /catalog/compare?ids=1,2,3` | comparador lado a lado (RF21) |
 | `POST /cart/quote` | preço, estoque, subtotais e avisos do carrinho para o perfil de quem está vendo (não grava nada) |
 | `POST /auth/login` · `GET /auth/me` | login JWT. Depois de 5 senhas erradas seguidas o e-mail fica bloqueado por 15 min (429) |
-| `GET /admin/products?only_pending=true` | pendências de cadastro (RF23) |
-| `GET /admin/reports/searches` | mais buscados e buscas sem resultado (RF24) |
+| `GET /admin/products?q=&department=&status=&only_pending=` | todas as peças, com nota de cadastro e o que falta (RF23) |
+| `GET /admin/summary` | números do painel: ativas por departamento, pendentes, fora de linha, buscas sem resultado, último lote |
+| `GET /admin/products/export.csv` | planilha (`;`, abre no Excel) com os mesmos filtros da lista; dá para editar e reimportar |
+| `GET /admin/reports/searches?days=30` | mais buscados e buscas sem resultado, com totais do período (RF24) |
 | `/admin/imports/*` · `/admin/import-profiles/*` | importação em massa (RF12) |
 
 ### Preço por perfil

@@ -18,6 +18,7 @@ class BatchOut(BaseModel):
     message: str | None
     column_map_used: dict
     created_at: datetime
+    user_name: str | None = None
 
 
 class RowOut(BaseModel):

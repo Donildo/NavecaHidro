@@ -1,12 +1,16 @@
 """Importação em massa (RF12): perfis de mapeamento, lotes e linhas."""
 
 from enum import StrEnum
+from typing import TYPE_CHECKING
 
 from sqlalchemy import ForeignKey, Integer, String, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
+
+if TYPE_CHECKING:
+    from app.models.users import User
 
 
 class BatchStatus(StrEnum):
@@ -58,6 +62,11 @@ class ImportBatch(TimestampMixin, Base):
     rows: Mapped[list["ImportRow"]] = relationship(
         back_populates="batch", cascade="all, delete-orphan", order_by="ImportRow.row_number"
     )
+    user: Mapped["User | None"] = relationship()
+
+    @property
+    def user_name(self) -> str | None:
+        return self.user.name if self.user else None
 
 
 class ImportRow(Base):
