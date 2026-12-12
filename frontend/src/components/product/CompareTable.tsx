@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import type { ProductDetail } from "@/lib/api/types";
 import { formatBRL, formatQty, unitLabel } from "@/lib/format";
 import { compareHref, useCompare } from "@/lib/stores/compare";
+import { ScrollArea } from "@/components/ui/ScrollArea";
 
 type Row = {
   key: string;
@@ -144,7 +145,7 @@ export function CompareTable({ products, pinnedId, syncUrl = false }: Props) {
         </label>
       )}
 
-      <div className="relative overflow-x-auto rounded-lg border border-outline-variant">
+      <ScrollArea label="Tabela de comparação">
         <table className="w-full min-w-[640px] border-collapse text-left">
           <caption className="sr-only">
             Comparação de {products.length} peças. Linhas destacadas têm valores
@@ -232,7 +233,7 @@ export function CompareTable({ products, pinnedId, syncUrl = false }: Props) {
             )}
           </tbody>
         </table>
-      </div>
+      </ScrollArea>
     </div>
   );
 }

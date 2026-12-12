@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { pageNumber } from "@/lib/admin";
 import { formatDateTime, formatInt } from "@/lib/admin-labels";
 import { userApi } from "@/lib/api/server";
+import { ScrollArea } from "@/components/ui/ScrollArea";
 
 export const metadata: Metadata = { title: "Importação" };
 
@@ -72,7 +73,7 @@ export default async function ImportacaoPage({
             </p>
           ) : (
             <>
-              <div className="relative overflow-x-auto rounded-lg border border-outline-variant">
+              <ScrollArea label="Histórico de importações">
                 <table className="w-full min-w-[560px] border-collapse text-left">
                   <thead className="bg-surface-container-low font-label text-label-md text-on-surface-variant">
                     <tr>
@@ -124,7 +125,7 @@ export default async function ImportacaoPage({
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </ScrollArea>
               <AdminPagination
                 page={page}
                 pageSize={PAGE_SIZE}

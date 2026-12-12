@@ -11,6 +11,7 @@ import { firstParam, pageNumber } from "@/lib/admin";
 import { formatDateTime, formatInt, ROW_ACTION } from "@/lib/admin-labels";
 import { userApi } from "@/lib/api/server";
 import type { RowOut } from "@/lib/api/types";
+import { ScrollArea } from "@/components/ui/ScrollArea";
 
 export const metadata: Metadata = { title: "Lote de importação" };
 
@@ -284,7 +285,7 @@ export default async function LotePage({
             Nenhuma linha neste filtro.
           </p>
         ) : (
-          <div className="relative overflow-x-auto rounded-lg border border-outline-variant">
+          <ScrollArea label="Linhas da planilha">
             <table className="w-full min-w-[720px] border-collapse text-left">
               <thead className="bg-surface-container-low font-label text-label-md text-on-surface-variant">
                 <tr>
@@ -372,7 +373,7 @@ export default async function LotePage({
                 })}
               </tbody>
             </table>
-          </div>
+          </ScrollArea>
         )}
         {rows && (
           <AdminPagination

@@ -100,11 +100,12 @@ function MediaPanel({ product }: { product: ProductDetail }) {
                 </a>
               ) : (
                 <span
-                  className={`${cls} cursor-not-allowed text-on-surface-variant opacity-60`}
+                  className={`${cls} cursor-not-allowed border-dashed text-on-surface-variant`}
                   title="Ainda não cadastrado"
                 >
                   <Icon name={icon} className="text-[16px]" />
                   {label}
+                  <span className="sr-only"> (ainda não cadastrado)</span>
                 </span>
               )}
             </li>

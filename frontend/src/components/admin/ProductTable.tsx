@@ -6,6 +6,7 @@ import type { AdminProductRow } from "@/lib/api/types";
 import { PRODUCT_STATUS } from "@/lib/admin-labels";
 import { deptIcon } from "@/lib/departments";
 import { formatBRL, formatQty, unitLabel } from "@/lib/format";
+import { ScrollArea } from "@/components/ui/ScrollArea";
 
 function Completeness({ score }: { score: number }) {
   const tone =
@@ -35,7 +36,7 @@ function Completeness({ score }: { score: number }) {
 /** Tabela de peças do painel (protótipo "Painel administrativo de produtos"). */
 export function ProductTable({ rows }: { rows: AdminProductRow[] }) {
   return (
-    <div className="relative overflow-x-auto rounded-lg border border-outline-variant">
+    <ScrollArea label="Tabela de peças">
       <table className="w-full min-w-[960px] border-collapse text-left">
         <thead className="bg-surface-container-low">
           <tr className="font-label text-label-md text-on-surface-variant">
@@ -175,6 +176,6 @@ export function ProductTable({ rows }: { rows: AdminProductRow[] }) {
           })}
         </tbody>
       </table>
-    </div>
+    </ScrollArea>
   );
 }

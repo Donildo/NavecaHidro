@@ -17,13 +17,22 @@ export async function AccountArea() {
   return (
     <>
       <SessionSync id={syncId} />
-      {session?.canSeeCnpj && <PriceViewToggle view={session.priceView} />}
+      {session?.canSeeCnpj && (
+        <div className="hidden sm:block">
+          <PriceViewToggle view={session.priceView} />
+        </div>
+      )}
       {session ? (
         <AccountMenu
           name={session.user.name}
           email={session.user.email}
           profile={profileLabel(session.user)}
           isAdmin={session.user.role === "admin"}
+          priceToggle={
+            session.canSeeCnpj ? (
+              <PriceViewToggle view={session.priceView} />
+            ) : undefined
+          }
         />
       ) : (
         <LoginLink />
@@ -37,7 +46,7 @@ export function AccountAreaFallback() {
   return (
     <Link href="/login" className={accountButton}>
       <Icon name="person" className="text-[18px]" />
-      Entrar
+      <span className="sr-only sm:not-sr-only">Entrar</span>
     </Link>
   );
 }

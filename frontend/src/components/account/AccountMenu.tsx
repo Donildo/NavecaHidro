@@ -1,17 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { logout } from "@/lib/auth-actions";
 import { Icon } from "@/components/ui/Icon";
 
 import { accountButton } from "./LoginLink";
 
-type Props = { name: string; email: string; profile: string; isAdmin: boolean };
+type Props = {
+  name: string;
+  email: string;
+  profile: string;
+  isAdmin: boolean;
+  /** Seletor Público/CNPJ: no celular ele mora aqui dentro, para o cabeçalho caber numa linha. */
+  priceToggle?: ReactNode;
+};
 
 /** Botão com o nome do usuário e um menu com perfil, painel (admin) e Sair. */
-export function AccountMenu({ name, email, profile, isAdmin }: Props) {
+export function AccountMenu({ name, email, profile, isAdmin, priceToggle }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const menuId = useId();
@@ -33,8 +40,9 @@ export function AccountMenu({ name, email, profile, isAdmin }: Props) {
     };
   }, [open]);
 
+  // No celular o menu se alinha ao cabeçalho (que é sticky, logo posicionado), não ao botão.
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="sm:relative">
       <button
         type="button"
         aria-expanded={open}
@@ -43,7 +51,7 @@ export function AccountMenu({ name, email, profile, isAdmin }: Props) {
         className={accountButton}
       >
         <Icon name="account_circle" className="text-[18px]" />
-        <span className="max-w-32 truncate">{first}</span>
+        <span className="sr-only max-w-32 truncate sm:not-sr-only">{first}</span>
         <Icon
           name={open ? "expand_less" : "expand_more"}
           className="text-[18px]"
@@ -52,7 +60,7 @@ export function AccountMenu({ name, email, profile, isAdmin }: Props) {
       {open && (
         <div
           id={menuId}
-          className="absolute right-0 z-30 mt-1 flex w-64 flex-col gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-sm shadow-lg"
+          className="absolute left-gutter-md right-gutter-md top-full z-30 mt-1 flex flex-col sm:left-auto sm:right-0 sm:top-auto sm:w-64 gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-sm shadow-lg"
         >
           <div className="flex flex-col gap-0.5 border-b border-outline-variant px-gutter-xs pb-gutter-sm">
             <span className="font-label text-label-lg text-on-surface">
@@ -65,6 +73,11 @@ export function AccountMenu({ name, email, profile, isAdmin }: Props) {
               {profile}
             </span>
           </div>
+          {priceToggle && (
+            <div className="border-b border-outline-variant px-gutter-xs pb-gutter-sm sm:hidden">
+              {priceToggle}
+            </div>
+          )}
           {isAdmin && (
             <Link
               href="/admin"

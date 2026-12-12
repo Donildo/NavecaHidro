@@ -5,7 +5,7 @@ Consome a API FastAPI em `../backend`.
 
 ## Rodar localmente
 
-Requisitos: Node.js 20+ e o backend no ar (`cd ../backend && make up`).
+Requisitos: Node.js 24 e o backend no ar (`cd ../backend && make up`).
 
 ```bash
 cd frontend
@@ -20,6 +20,8 @@ npm run dev                  # http://localhost:3000
 | `npm run build` / `npm start` | build e servidor de produção |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | checagem de tipos do TypeScript |
+| `npm test` | testes de unidade (Vitest) das regras em `src/lib` |
+| `npm run test:e2e` | testes no navegador (Playwright), veja abaixo |
 | `npm run gen:api` | **regera os tipos da API** a partir do backend (rode sempre que a API mudar) |
 
 ## Como o frontend fala com a API
@@ -56,6 +58,35 @@ Usuários de desenvolvimento (criados pelo `make seed` do backend): `admin@navec
   se atualiza sozinha enquanto grava. Planilha repetida pede confirmação.
 - **Relatórios de busca**: mais buscados e buscas sem resultado em 7, 30 ou 90 dias.
 
+## Testes
+
+**Unidade** (`npm test`, Vitest): regras sem tela em `src/lib/*.test.ts`. Inclui quantidade
+fracionada, R$ e unidades, conversor de pressão e bitola, filtros na URL, mensagem do WhatsApp e
+vencimento do login. Rodam em menos de 1 segundo, sem backend.
+
+**Navegador** (`npm run test:e2e`, Playwright, pasta `e2e/`): percorrem a loja e o painel de verdade.
+
+```bash
+cd ../backend && make up && make seed   # backend com os dados de exemplo
+cd ../frontend && npm run test:e2e      # faz o build e sobe o Next sozinho (ou usa o que já estiver na porta 3000)
+```
+
+- Rodam no computador e no celular (Pixel 7). Usam o Google Chrome instalado; sem ele:
+  `npx playwright install chromium && PW_BUNDLED=1 npm run test:e2e`.
+- `a11y.spec.ts` varre as páginas com o axe (WCAG 2.1 AA) e falha se alguma rolar para o lado.
+- `admin.spec.ts` importa `backend/amostras/planilha_baguncada.xlsx` e grava no banco de
+  desenvolvimento (os dados são os mesmos da amostra, então repetir não muda nada).
+- Contra outro endereço (ex.: o container): `E2E_BASE_URL=http://localhost:3000 npm run test:e2e`.
+- Em caso de falha, o rastro fica em `test-results/` (`npx playwright show-trace <arquivo>`).
+
+## Docker
+
+`Dockerfile` gera a imagem de produção (Next em modo `standalone`, cerca de 230 MB, roda sem root).
+Para subir junto com o backend, use o `docker-compose.yml` da raiz do projeto (veja o README de lá).
+
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` é argumento de build (vai para o navegador).
+- `API_URL` e `COOKIE_SECURE` são lidos ao rodar; a mesma imagem serve para qualquer ambiente.
+
 ## Design
 
 As cores, fontes, tamanhos de texto, raios e espaçamentos vêm do protótipo
@@ -81,6 +112,7 @@ Esta versão tem mudanças importantes (veja `AGENTS.md`):
 ## Estrutura
 
 ```
+e2e/                   testes no navegador (Playwright)
 src/
   proxy.ts             protege /admin e limpa login vencido
   app/
@@ -95,7 +127,7 @@ src/
     cart/              gaveta, página do carrinho, quantidade, envio pelo WhatsApp
     admin/             menu, números do painel, tabela de peças, envio de planilha, gravação do lote
     account/           login, menu da conta, seletor de preço
-    ui/                componentes básicos (Icon...)
+    ui/                componentes básicos (Icon, ScrollArea...)
   lib/
     api/               clientes e tipos da API
     auth.ts            sessão (usuário logado, perfil, seletor de preço)
